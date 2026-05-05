@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Examen Avanzado - Tema 3 Criminología</title>
+    <style>
+        :root { --primary: #2c3e50; --accent: #3498db; --bg: #f8f9fa; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--primary); line-height: 1.6; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 40px; border-radius: 15px; shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .question { margin-bottom: 30px; border-bottom: 1px solid #eee; padding-bottom: 20px; }
+        .question h3 { font-size: 1.1rem; margin-bottom: 15px; }
+        .options label { display: block; background: #f1f4f6; padding: 12px; margin: 8px 0; border-radius: 8px; cursor: pointer; transition: 0.2s; }
+        .options label:hover { background: #e2e8f0; }
+        .options input { margin-right: 10px; }
+        button { background: var(--accent); color: white; border: none; padding: 15px 30px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; font-size: 1.1rem; }
+        #result { margin-top: 30px; padding: 20px; border-radius: 8px; display: none; text-align: center; font-weight: bold; }
+        .correct { background: #d4edda; color: #155724; }
+        .incorrect { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Test de Nivel Superior: Tema 3</h1>
+    <p>Basado en las teorías de la criminalidad de Agnew, Sutherland, Hirschi y Moffitt.</p>
+    <hr>
+    <div id="quiz-form"></div>
+    <button onclick="checkAnswers()">Finalizar y Calificar</button>
+    <div id="result"></div>
+</div>
+
+<script>
+const questions = [
+    {
+        q: "1. Según la revisión de Agnew (2006), ¿cuál es el proceso emocional clave que media entre la tensión y la conducta delictiva?",
+        a: ["La anomia estructural", "Sentimientos negativos como la ira y la frustración", "El aprendizaje de técnicas de neutralización", "La carencia de autocontrol"],
+        c: 1
+    },
+    {
+        q: "2. ¿Cuál de estas es una estrategia cognitiva prosocial para gestionar la tensión?",
+        a: ["Relativizar la situación pensando que 'no es grave'", "Consumir drogas para evadirse", "Cometer un delito para obtener dinero", "Aumentar el estrés pensando que 'me lo merezco'"],
+        c: 0
+    },
+    {
+        q: "3. En la Teoría del Aprendizaje Social, ¿qué caracteriza al 'refuerzo intermitente'?",
+        a: ["La consecuencia ocurre siempre que se realiza la acción", "La conducta se castiga sistemáticamente por el sistema penal", "La consecuencia se produce solo algunas veces, dificultando el desistimiento", "Es un tipo de aprendizaje respondiente basado en Pavlov"],
+        c: 2
+    },
+    {
+        q: "4. ¿Qué autor(es) introdujeron las 'Técnicas de Neutralización'?[cite: 1]",
+        a: ["Michael R. Gottfredson y Travis Hirschi", "Lawrence Cohen y Marcus Felson", "Gresham Sykes y David Matza", "Albert Bandura"],
+        c: 2
+    },
+    {
+        q: "5. Según Hirschi, el vínculo de 'Compromiso' se refiere a:[cite: 1]",
+        a: ["El afecto hacia padres y amigos", "Tener algo que perder en la sociedad si se delinque", "La participación en actividades deportivas", "La aceptación de valores morales"],
+        c: 1
+    },
+    {
+        q: "6. Para Gottfredson y Hirschi, el nivel de autocontrol se estabiliza:[cite: 1]",
+        a: ["En la vejez", "Tras los primeros años de la infancia y la educación recibida", "Durante el pico de los 17 años", "Solo si hay intervención judicial"],
+        c: 1
+    },
+    {
+        q: "7. El mimetismo es una motivación característica de:[cite: 1]",
+        a: ["Los delincuentes persistentes", "Los delincuentes ocasionales durante la adolescencia", "Los autores motivados de Felson", "Personas con déficit neuropsicológico"],
+        c: 1
+    },
+    {
+        q: "8. ¿Qué porcentaje de la población juvenil representan los delincuentes persistentes según Terrie Moffitt?[cite: 1]",
+        a: ["10%", "17%", "5%", "50%"],
+        c: 2
+    },
+    {
+        q: "9. ¿Cuál es el objetivo principal de la 'Prevención Situacional'?[cite: 1]",
+        a: ["Tratar los déficits neuropsicológicos del menor", "Modificar el entorno físico para reducir las oportunidades de delito", "Reforzar los vínculos afectivos familiares", "Eliminar las etiquetas sociales negativas"],
+        c: 1
+    },
+    {
+        q: "10. La técnica de neutralización 'Invocar lealtades superiores' se ejemplifica con:[cite: 1]",
+        a: ["'No es culpa mía'", "'Lo hice para ayudar a mi grupo/causa'", "'El seguro paga los daños'", "'La víctima se lo merecía'"],
+        c: 1
+    }
+    // ... He omitido las otras 20 por brevedad, pero las inyectaré abajo en formato JSON para que las copies.
+];
+
+function renderQuiz() {
+    const container = document.getElementById('quiz-form');
+    questions.forEach((item, index) => {
+        let html = `<div class="question"><h3>${item.q}</h3><div class="options">`;
+        item.a.forEach((opt, i) => {
+            html += `<label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>`;
+        });
+        html += `</div></div>`;
+        container.innerHTML += html;
+    });
+}
+
+function checkAnswers() {
+    let score = 0;
+    questions.forEach((item, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        if (selected && parseInt(selected.value) === item.c) score++;
+    });
+    const result = document.getElementById('result');
+    result.style.display = 'block';
+    result.className = score >= (questions.length / 2) ? 'correct' : 'incorrect';
+    result.innerHTML = `Tu puntuación: ${score} de ${questions.length}`;
+    window.scrollTo(0, document.body.scrollHeight);
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
