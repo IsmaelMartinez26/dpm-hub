@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derecho Penal de Menores · Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f2eb;--bg2:#ede9df;--surface:#ffffff;--border:#d8d2c4;--ink:#1a1814;--ink2:#4a4640;--muted:#9a9288;--accent:#b5341c;--accent2:#2a5f8f;--gold:#c49a2a;--green:#2a7a4f;--serif:'Playfair Display',Georgia,serif;--sans:'Syne',sans-serif;--mono:'IBM Plex Mono',monospace;--r:10px;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:100vh;}
+
+/* TOPBAR */
+.topbar{background:var(--ink);color:var(--bg);padding:0 2rem;height:52px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;border-bottom:2px solid var(--accent);}
+.topbar-brand{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.7;}
+.topbar-title{font-family:var(--serif);font-size:1rem;font-weight:400;}
+.topbar-actions{display:flex;gap:.5rem;}
+.btn-sm{padding:.3rem .75rem;border-radius:4px;border:1px solid rgba(255,255,255,.2);background:transparent;color:var(--bg);font-family:var(--sans);font-size:.72rem;font-weight:600;cursor:pointer;letter-spacing:.05em;transition:background .15s;}
+.btn-sm:hover{background:rgba(255,255,255,.1);}
+.btn-sm.danger{border-color:rgba(181,52,28,.5);color:#f4a090;}
+.btn-sm.danger:hover{background:rgba(181,52,28,.2);}
+
+/* HERO */
+.hero{background:var(--ink);color:var(--bg);padding:3.5rem 2rem 3rem;position:relative;overflow:hidden;}
+.hero::before{content:'LORRPM';position:absolute;right:-1rem;top:-1rem;font-family:var(--serif);font-size:9rem;font-weight:700;font-style:italic;color:rgba(255,255,255,.04);pointer-events:none;line-height:1;}
+.hero-eyebrow{font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem;}
+.hero h1{font-family:var(--serif);font-size:clamp(2rem,5vw,3.2rem);font-weight:400;line-height:1.15;max-width:600px;}
+.hero h1 em{font-style:italic;color:var(--gold);}
+.hero-sub{margin-top:.75rem;font-size:.85rem;color:rgba(245,242,235,.5);max-width:480px;line-height:1.6;}
+
+/* STATS BAR */
+.stats-bar{background:var(--bg2);border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;gap:2.5rem;flex-wrap:wrap;}
+.stat-pill{display:flex;align-items:baseline;gap:.4rem;}
+.stat-pill .num{font-family:var(--serif);font-size:1.5rem;line-height:1;color:var(--accent);}
+.stat-pill .lbl{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;}
+.stat-divider{width:1px;background:var(--border);align-self:stretch;}
+
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 52px - 100px);}
+
+/* SIDEBAR */
+.sidebar{background:var(--bg2);border-right:1px solid var(--border);padding:1.5rem 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto;}
+.sidebar-section-title{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding:0 1.25rem .5rem;margin-top:.5rem;}
+.sidebar-item{display:flex;align-items:center;gap:.6rem;padding:.55rem 1.25rem;cursor:pointer;font-size:.82rem;font-weight:600;color:var(--ink2);border-left:3px solid transparent;transition:background .15s,border-color .15s,color .15s;white-space:nowrap;}
+.sidebar-item:hover{background:var(--bg);color:var(--ink);}
+.sidebar-item.active{background:var(--surface);border-left-color:var(--accent);color:var(--accent);}
+.sidebar-item .tema-num{font-family:var(--mono);font-size:.65rem;color:var(--muted);min-width:2rem;}
+.sidebar-item .badge-count{margin-left:auto;background:var(--accent);color:white;font-size:.6rem;font-family:var(--mono);padding:.1rem .4rem;border-radius:20px;min-width:1.4rem;text-align:center;}
+.sidebar-item .badge-count.zero{background:var(--border);color:var(--muted);}
+
+/* CONTENT */
+.content{padding:2rem;max-width:960px;}
+.topic-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:2rem;gap:1rem;flex-wrap:wrap;}
+.topic-num{font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem;}
+.topic-title{font-family:var(--serif);font-size:1.7rem;font-weight:400;color:var(--ink);line-height:1.2;}
+.topic-actions{display:flex;gap:.5rem;flex-wrap:wrap;}
+.btn-add{padding:.5rem 1rem;border-radius:6px;border:1.5px solid var(--border);background:var(--surface);color:var(--ink);font-family:var(--sans);font-size:.78rem;font-weight:700;cursor:pointer;transition:border-color .15s,background .15s;display:flex;align-items:center;gap:.4rem;}
+.btn-add:hover{border-color:var(--accent);background:var(--bg2);}
+.btn-add.primary{background:var(--accent);color:white;border-color:var(--accent);}
+.btn-add.primary:hover{opacity:.85;}
+
+/* SECTION */
+.section-label{font-family:var(--mono);font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem;}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* RESOURCE CARDS */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-bottom:2rem;}
+.resource-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .15s;position:relative;overflow:hidden;}
+.resource-card:hover{border-color:var(--accent2);box-shadow:0 4px 16px rgba(0,0,0,.08);transform:translateY(-2px);}
+.resource-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.resource-card.test::before{background:var(--accent);}
+.resource-card.resumen::before{background:var(--accent2);}
+.resource-card.esquema::before{background:var(--green);}
+.rc-type{font-family:var(--mono);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.4rem;}
+.rc-type.test{color:var(--accent);}
+.rc-type.resumen{color:var(--accent2);}
+.rc-type.esquema{color:var(--green);}
+.rc-title{font-family:var(--serif);font-size:.95rem;font-weight:700;line-height:1.3;color:var(--ink);margin-bottom:.5rem;}
+.rc-meta{font-size:.72rem;color:var(--muted);display:flex;flex-direction:column;gap:.2rem;}
+.rc-score{display:inline-flex;align-items:center;gap:.3rem;margin-top:.5rem;font-size:.72rem;font-weight:700;padding:.2rem .5rem;border-radius:4px;}
+.rc-score.pass{background:rgba(42,122,79,.1);color:var(--green);}
+.rc-score.fail{background:rgba(181,52,28,.1);color:var(--accent);}
+.rc-score.mid{background:rgba(196,154,42,.1);color:var(--gold);}
+.rc-del{position:absolute;top:.5rem;right:.5rem;background:none;border:none;cursor:pointer;color:var(--muted);font-size:.9rem;opacity:0;transition:opacity .15s;padding:.2rem;}
+.resource-card:hover .rc-del{opacity:1;}
+.rc-del:hover{color:var(--accent)!important;}
+
+/* EMPTY STATE */
+.empty-state{grid-column:1/-1;text-align:center;padding:3rem 1rem;border:2px dashed var(--border);border-radius:var(--r);color:var(--muted);}
+.empty-state .es-icon{font-size:2rem;margin-bottom:.5rem;}
+.empty-state p{font-size:.82rem;line-height:1.6;}
+
+/* OVERVIEW */
+.overview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.75rem;margin-bottom:2rem;}
+.ov-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1rem;cursor:pointer;transition:border-color .15s,transform .15s;}
+.ov-card:hover{border-color:var(--accent);transform:translateY(-2px);}
+.ov-card-num{font-family:var(--mono);font-size:.62rem;color:var(--muted);margin-bottom:.25rem;letter-spacing:.1em;}
+.ov-card-name{font-size:.78rem;font-weight:700;color:var(--ink);line-height:1.3;margin-bottom:.75rem;}
+.ov-card-bars{display:flex;flex-direction:column;gap:.3rem;}
+.ov-bar-row{display:flex;align-items:center;gap:.5rem;}
+.ov-bar-lbl{font-family:var(--mono);font-size:.58rem;color:var(--muted);min-width:1.5rem;}
+.ov-bar-track{flex:1;height:4px;background:var(--bg2);border-radius:2px;overflow:hidden;}
+.ov-bar-fill{height:100%;border-radius:2px;transition:width .6s ease;}
+.ov-bar-fill.t{background:var(--accent);}
+.ov-bar-fill.r{background:var(--accent2);}
+.ov-bar-fill.e{background:var(--green);}
+.ov-bar-num{font-family:var(--mono);font-size:.58rem;color:var(--muted);min-width:1rem;text-align:right;}
+
+/* PROGRESS */
+.progress-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;margin-bottom:2rem;}
+.ps-title{font-family:var(--serif);font-size:1.1rem;margin-bottom:1.25rem;color:var(--ink);}
+.ps-row{display:flex;align-items:center;gap:.75rem;margin-bottom:.65rem;}
+.ps-label{font-size:.75rem;font-weight:700;min-width:6rem;color:var(--ink2);}
+.ps-track{flex:1;height:6px;background:var(--bg2);border-radius:3px;overflow:hidden;}
+.ps-fill{height:100%;border-radius:3px;transition:width .8s cubic-bezier(.4,0,.2,1);}
+.ps-count{font-family:var(--mono);font-size:.68rem;color:var(--muted);min-width:3.5rem;text-align:right;}
+
+/* MODAL HUB */
+.modal-overlay{position:fixed;inset:0;background:rgba(26,24,20,.6);backdrop-filter:blur(4px);z-index:200;display:none;align-items:center;justify-content:center;padding:1rem;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:2rem;width:100%;max-width:480px;box-shadow:0 20px 60px rgba(0,0,0,.2);animation:popIn .2s ease;}
+@keyframes popIn{from{opacity:0;transform:scale(.95) translateY(10px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.modal h3{font-family:var(--serif);font-size:1.3rem;font-weight:400;margin-bottom:1.25rem;}
+.form-group{margin-bottom:1rem;}
+.form-label{display:block;font-size:.75rem;font-weight:700;color:var(--ink2);margin-bottom:.35rem;letter-spacing:.04em;}
+.form-input,.form-select,.form-textarea{width:100%;padding:.6rem .85rem;border:1.5px solid var(--border);border-radius:6px;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:.85rem;transition:border-color .15s;outline:none;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--accent2);}
+.form-textarea{resize:vertical;min-height:80px;}
+.form-row{display:flex;gap:.75rem;}
+.form-row .form-group{flex:1;}
+.modal-actions{display:flex;justify-content:flex-end;gap:.5rem;margin-top:1.5rem;}
+.btn-modal{padding:.6rem 1.2rem;border-radius:6px;border:1.5px solid var(--border);background:var(--surface);color:var(--ink);font-family:var(--sans);font-size:.82rem;font-weight:700;cursor:pointer;transition:background .15s;}
+.btn-modal:hover{background:var(--bg2);}
+.btn-modal.primary{background:var(--accent);color:white;border-color:var(--accent);}
+.btn-modal.primary:hover{opacity:.85;}
+
+/* QUIZ OVERLAY */
+.quiz-overlay{position:fixed;inset:0;background:#0d0f14;z-index:500;display:none;flex-direction:column;overflow-y:auto;}
+.quiz-overlay.open{display:flex;}
+.quiz-topbar{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1.5rem;background:#13161e;border-bottom:1px solid #252a38;position:sticky;top:0;z-index:10;flex-shrink:0;}
+.quiz-title{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:#6b7280;}
+.quiz-close{background:none;border:1px solid #252a38;border-radius:6px;color:#e8e4dc;cursor:pointer;font-family:'Outfit',sans-serif;font-size:.8rem;padding:.35rem .9rem;transition:border-color .15s;}
+.quiz-close:hover{border-color:#f25c69;color:#f25c69;}
+.quiz-progress-wrap{height:3px;background:#252a38;flex-shrink:0;}
+.quiz-progress{height:100%;transition:width .4s ease;width:0%;}
+.quiz-body{max-width:780px;margin:0 auto;padding:2rem 1.5rem 6rem;width:100%;position:relative;z-index:1;flex:1;}
+
+/* QUIZ INTERNALS */
+.q-card{display:none;opacity:0;transform:translateY(18px);transition:opacity .35s,transform .35s;}
+.q-card.active{display:block;opacity:1;transform:translateY(0);}
+.q-divider{height:1px;background:#252a38;}
+.q-header{display:flex;align-items:baseline;gap:1rem;margin-bottom:1.5rem;padding-top:2rem;}
+.q-num{font-family:'DM Mono',monospace;font-size:.75rem;min-width:3rem;}
+.q-text{font-size:1.05rem;line-height:1.6;color:#e8e4dc;}
+.q-opts{display:grid;gap:.65rem;margin-top:1.25rem;}
+.q-opt{background:#13161e;border:1px solid #252a38;border-radius:8px;color:#e8e4dc;cursor:pointer;font-family:'Outfit',sans-serif;font-size:.9rem;line-height:1.5;padding:.85rem 1.2rem;text-align:left;transition:border-color .2s,background .2s,transform .1s;display:flex;gap:.85rem;align-items:flex-start;}
+.q-opt:hover:not(:disabled){background:#1a1e2a;transform:translateX(3px);}
+.q-opt-lbl{font-family:'DM Mono',monospace;font-size:.75rem;min-width:1.4rem;padding-top:.1rem;}
+.q-opt.correct{border-color:#3ecf8e;background:rgba(62,207,142,.08);color:#3ecf8e;}
+.q-opt.wrong{border-color:#f25c69;background:rgba(242,92,105,.08);color:#f25c69;}
+.q-opt:disabled{cursor:default;}
+.q-feedback{margin-top:1.2rem;padding:.9rem 1.1rem;border-radius:8px;font-size:.85rem;line-height:1.6;display:none;border-left:3px solid transparent;}
+.q-feedback.show{display:block;}
+.q-feedback.ok{background:rgba(62,207,142,.07);border-color:#3ecf8e;color:#3ecf8e;}
+.q-feedback.bad{background:rgba(242,92,105,.07);border-color:#f25c69;color:#f8c8cc;}
+.q-nav{display:flex;justify-content:flex-end;margin-top:2rem;}
+.btn-qnext{border:none;border-radius:6px;cursor:pointer;font-family:'Outfit',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.05em;padding:.7rem 1.6rem;transition:opacity .2s,transform .15s;color:#0d0f14;}
+.btn-qnext:hover{opacity:.85;transform:translateY(-1px);}
+.btn-qnext:disabled{opacity:.3;cursor:default;transform:none;}
+.timer-chip{position:fixed;bottom:1.5rem;right:1.5rem;background:#13161e;border:1px solid #252a38;border-radius:6px;padding:.5rem .9rem;font-family:'DM Mono',monospace;font-size:.8rem;color:#6b7280;z-index:520;}
+
+/* RESULTS */
+.results-wrap{padding-top:2rem;color:#e8e4dc;}
+.score-ring-wrap{display:flex;flex-direction:column;align-items:center;margin:2rem 0;gap:.75rem;}
+.score-ring{width:130px;height:130px;position:relative;}
+.score-ring svg{transform:rotate(-90deg);}
+.ring-bg{fill:none;stroke:#252a38;stroke-width:8;}
+.ring-val{fill:none;stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1);}
+.score-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.score-big{font-family:'DM Serif Display',Georgia,serif;font-size:2rem;line-height:1;}
+.score-sub{font-size:.7rem;color:#6b7280;margin-top:2px;}
+.grade-lbl{font-family:'DM Mono',monospace;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;padding:.35rem 1rem;border-radius:4px;border:1px solid;}
+.r-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:2rem 0;}
+.r-stat{background:#13161e;border:1px solid #252a38;border-radius:8px;padding:1rem;text-align:center;}
+.r-stat-val{font-family:'DM Serif Display',serif;font-size:1.7rem;line-height:1;}
+.r-stat-lbl{font-size:.72rem;color:#6b7280;margin-top:.3rem;}
+.r-review-title{font-family:'DM Serif Display',serif;font-size:1.4rem;margin:2rem 0 1rem;padding-bottom:.5rem;border-bottom:1px solid #252a38;}
+.r-item{background:#13161e;border:1px solid #252a38;border-radius:8px;padding:1rem 1.2rem;margin-bottom:.75rem;border-left:3px solid #f25c69;}
+.r-item-q{font-size:.85rem;margin-bottom:.5rem;line-height:1.5;}
+.r-item-d{font-size:.78rem;color:#6b7280;display:flex;flex-direction:column;gap:.25rem;}
+.r-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem;}
+.btn-raction{padding:.75rem 1.5rem;border-radius:6px;border:1px solid #252a38;background:#13161e;color:#e8e4dc;cursor:pointer;font-family:'Outfit',sans-serif;font-size:.85rem;font-weight:600;transition:border-color .2s;}
+.btn-raction:hover{border-color:#c8a96e;}
+.btn-raction.primary{color:#0d0f14;border:none;}
+.btn-raction.primary:hover{opacity:.85;}
+
+/* TOAST */
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--ink);color:var(--bg);padding:.75rem 1.25rem;border-radius:8px;font-size:.82rem;font-weight:600;border-left:3px solid var(--green);z-index:600;transform:translateY(80px);opacity:0;transition:transform .3s,opacity .3s;}
+.toast.show{transform:translateY(0);opacity:1;}
+
+@media(max-width:700px){.layout{grid-template-columns:1fr;}.sidebar{position:static;height:auto;}.topbar-brand{display:none;}}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <span class="topbar-brand">Grado Derecho · DPM</span>
+  <span class="topbar-title">Derecho Penal de Menores</span>
+  <div class="topbar-actions">
+    <button class="btn-sm" onclick="exportDB()">⬇ Exportar BD</button>
+    <button class="btn-sm" onclick="document.getElementById('importFile').click()">⬆ Importar</button>
+    <button class="btn-sm danger" onclick="confirmClear()">✕ Reset</button>
+    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importDB(event)">
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-eyebrow">Base de conocimiento · 12 temas</div>
+  <h1>Derecho Penal<br>de <em>Menores</em></h1>
+  <p class="hero-sub">Tests integrados — haz clic en cualquier tarjeta para empezar directamente.</p>
+</div>
+
+<div class="stats-bar" id="statsBar">
+  <div class="stat-pill"><span class="num" id="st-tests">0</span><span class="lbl">Tests</span></div>
+  <div class="stat-divider"></div>
+  <div class="stat-pill"><span class="num" id="st-resumenes">0</span><span class="lbl">Resúmenes</span></div>
+  <div class="stat-divider"></div>
+  <div class="stat-pill"><span class="num" id="st-esquemas">0</span><span class="lbl">Esquemas</span></div>
+  <div class="stat-divider"></div>
+  <div class="stat-pill"><span class="num" id="st-temas">0</span><span class="lbl">Temas activos</span></div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-section-title">Navegación</div>
+    <div class="sidebar-item active" data-tema="overview" onclick="showTema('overview',this)">
+      <span class="tema-num">—</span><span>Resumen general</span>
+    </div>
+    <div class="sidebar-section-title" style="margin-top:.75rem">Temas</div>
+    <div id="sidebarTemas"></div>
+  </aside>
+  <main class="content" id="mainContent"></main>
+</div>
+
+<!-- QUIZ OVERLAY -->
+<div class="quiz-overlay" id="quizOverlay">
+  <div class="quiz-topbar">
+    <span class="quiz-title" id="quizOverlayTitle">Test</span>
+    <button class="quiz-close" onclick="closeQuiz()">✕ Cerrar</button>
+  </div>
+  <div class="quiz-progress-wrap"><div class="quiz-progress" id="quizProgress"></div></div>
+  <div class="quiz-body" id="quizBody"></div>
+</div>
+<div class="timer-chip" id="timerChip" style="display:none">00:00</div>
+
+<!-- MODAL AÑADIR -->
+<div class="modal-overlay" id="modalAdd">
+  <div class="modal">
+    <h3 id="modalTitle">Añadir recurso</h3>
+    <div class="form-group">
+      <label class="form-label">Tipo</label>
+      <select class="form-select" id="fType" onchange="toggleScore()">
+        <option value="test">📝 Test</option>
+        <option value="resumen">📖 Resumen</option>
+        <option value="esquema">🗂 Esquema</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Título</label>
+      <input class="form-input" id="fTitle" placeholder="Ej: Test 2 — Medidas privativas">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notas (opcional)</label>
+      <textarea class="form-textarea" id="fNotes" placeholder="Contenido, observaciones..."></textarea>
+    </div>
+    <div id="scoreFields">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Correctas</label><input class="form-input" id="fCorrect" type="number" min="0" max="100" placeholder="24"></div>
+        <div class="form-group"><label class="form-label">Total</label><input class="form-input" id="fTotal" type="number" min="1" max="100" placeholder="30"></div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-modal" onclick="closeModal()">Cancelar</button>
+      <button class="btn-modal primary" onclick="saveResource()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CONFIRM -->
+<div class="modal-overlay" id="modalConfirm">
+  <div class="modal">
+    <h3>¿Borrar toda la base de datos?</h3>
+    <p style="font-size:.85rem;color:var(--ink2);line-height:1.6;margin-bottom:1.5rem">Se eliminarán todos los recursos y puntuaciones guardadas.</p>
+    <div class="modal-actions">
+      <button class="btn-modal" onclick="closeConfirm()">Cancelar</button>
+      <button class="btn-modal" style="background:var(--accent);color:white;border-color:var(--accent)" onclick="clearDB()">Borrar todo</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════ QUESTION BANKS ═══════════
+const Q_T1 = [
+{q:"¿Cuál es la fuente de referencia principal para conocer la delincuencia de menores en España según el temario?",opts:["El Anuario del Ministerio del Interior","La Memoria Anual de la Fiscalía General del Estado","Las estadísticas del INE","Los datos del CGPJ"],ans:1,exp:"Aunque los datos policiales (MIR) son útiles para la tendencia general, la Memoria Anual de la FGE es el agente de referencia específico para la delincuencia de menores."},
+{q:"El Anuario del Ministerio del Interior (MIR) presenta el problema de que:",opts:["No distingue entre delito y falta","No distingue franjas de edad dentro de la minoría de edad","Solo recoge datos de menores extranjeros","No incluye datos sobre lesiones"],ans:1,exp:"El Anuario MIR no distingue franjas de edades dentro de la minoría de edad, lo que limita su utilidad para análisis específicos por tramos de edad."},
+{q:"A partir de 2007, ¿quién elabora las estadísticas de delincuencia de menores antes realizadas en colaboración con el CGPJ?",opts:["La Fiscalía General del Estado","El Ministerio de Justicia directamente","El INE, mediante acuerdo con el Ministerio de Justicia","El Ministerio del Interior"],ans:2,exp:"A partir de 2007 el INE elabora estas estadísticas gracias al Acuerdo de Colaboración suscrito en julio de 2007 con el Ministerio de Justicia, titular del Registro Central de Sentencias de Responsabilidad Penal de los Menores."},
+{q:"¿Cuál de las siguientes fuentes SÍ distingue por franjas de edad dentro de la minoría de edad?",opts:["La Memoria de la FGE","El Anuario MIR","Las estadísticas del INE/CGPJ","Ninguna de las tres"],ans:2,exp:"Las estadísticas del INE (y el CGPJ, misma fuente) sí distinguen por franjas de edad, lo que supone una ventaja frente a la FGE y el MIR, que no lo hacen."},
+{q:"Según las estadísticas oficiales, ¿cuál es la tendencia general de la delincuencia juvenil desde 2011?",opts:["Tendencia al alza generalizada","Tendencia a la baja en general","Estabilización sin cambios significativos","Aumento solo en delitos patrimoniales"],ans:1,exp:"Desde 2011 hay una tendencia a la baja en general de la delincuencia según las fuentes FGE e INE, aunque con fenómenos concretos que van en aumento."},
+{q:"El porcentaje de delitos patrimoniales cometidos por menores según el MIR asciende aproximadamente a:",opts:["32,8%","37,3%","50,4%","16,7%"],ans:2,exp:"Según el Anuario MIR, los delitos patrimoniales representan el 50,4% de los delitos cometidos por menores, el porcentaje más elevado de las tres fuentes citadas (FGE: 32,8%, INE: 37,3%)."},
+{q:"¿Qué fenómeno delictivo concreto aumentó notablemente en 2020 según las estadísticas oficiales?",opts:["El homicidio juvenil","El robo con violencia","Los delitos de tráfico","Los delitos contra la libertad sexual"],ans:1,exp:"En 2020 aumentó específicamente el robo con violencia, lo cual resulta llamativo dentro de una tendencia general a la baja de la delincuencia patrimonial."},
+{q:"La 'cifra negra' de la delincuencia hace referencia a:",opts:["Los delitos cometidos por menores no identificados","La delincuencia que existe pero no llega al conocimiento del sistema de control","Los datos que el MIR no publica por razones políticas","Las infracciones cometidas en el extranjero por menores españoles"],ans:1,exp:"La cifra negra es la delincuencia real que no se denuncia ni es registrada por el sistema formal, y es especialmente alta en la delincuencia juvenil."},
+{q:"Una de las críticas a las fuentes oficiales de estadísticas de delincuencia es que:",opts:["Sobreestiman la cifra negra","Pueden reflejar sesgos discriminatorios en la actividad de control policial","Solo recogen datos de menores reincidentes","No distinguen entre delitos graves y leves"],ans:1,exp:"Las fuentes oficiales son reflejo de la actividad de control de los agentes, quienes pueden estar afectados por prejuicios o sesgos discriminatorios, lo que distorsiona la imagen real de la delincuencia."},
+{q:"Según el art. 495 LECRIM, los menores extranjeros sin domicilio conocido pueden ser detenidos incluso por:",opts:["Delitos graves únicamente","Delitos menos graves con violencia","Delitos leves (antiguas faltas)","Cualquier tipo de infracción penal"],ans:2,exp:"El art. 495 LECRIM permite la detención por simples faltas (ahora delitos leves) cuando el presunto reo no tenga domicilio conocido ni preste fianza suficiente, lo que amplía las posibilidades de detención para menores extranjeros sin domicilio."},
+{q:"¿Cuál de estas afirmaciones populares sobre la delincuencia juvenil es CORRECTA según las estadísticas?",opts:["La delincuencia juvenil es principalmente violenta y grave","Hay una tendencia creciente y descontrolada de la delincuencia juvenil","Los delincuentes jóvenes de hoy serán delincuentes en el futuro","Predominan los delitos patrimoniales y la delincuencia es común"],ans:3,exp:"Las estadísticas oficiales revelan que la delincuencia juvenil es mayoritariamente patrimonial y común. Las afirmaciones sobre violencia extrema, tendencia creciente o persistencia delictiva futura no se corresponden con los datos reales."},
+{q:"¿Qué dato porcentual de delitos leves (antes faltas) recoge la FGE aproximadamente?",opts:["5,2%","12,5%","22,3%","30,1%"],ans:1,exp:"La FGE recoge aproximadamente un 12,5% de delitos leves, aunque desde la reforma del CP en 2015 este dato no está bien reflejado en las estadísticas y se considera poco fiable."},
+{q:"El 'Portal Estadístico de Criminalidad' corresponde a:",opts:["La página web de la FGE","El portal de transparencia del Ministerio del Interior","El sistema de consulta del INE","El Registro Central de Sentencias del Ministerio de Justicia"],ans:1,exp:"El Portal Estadístico de Criminalidad es el portal del Ministerio del Interior al que hace referencia el temario en relación con los datos policiales y la transparencia estadística."},
+{q:"Las estadísticas del INE y del CGPJ son iguales porque:",opts:["Ambas se elaboran siguiendo el mismo metodología independiente","Comparten la misma fuente: el Registro Central de Sentencias de Responsabilidad Penal de Menores","Existen convenios de intercambio de datos entre ambos organismos desde 1985","El INE cede sus bases de datos al CGPJ para su reelaboración"],ans:1,exp:"Las estadísticas del INE y del CGPJ son iguales porque ambas proceden de la misma fuente: el Registro Central de Sentencias de Responsabilidad Penal de los Menores."},
+{q:"Respecto a los delitos de lesiones en la delincuencia juvenil, la tendencia reciente es:",opts:["Descenso sostenido en todos los años","Estabilización sin cambios","Aumento del porcentaje en los últimos años","Desaparición como categoría estadística desde 2015"],ans:2,exp:"Aunque el porcentaje de lesiones era del 9,7% en 2014 (INE), el temario señala que el porcentaje de lesiones y malos tratos familiares aumenta en los últimos años, lo cual es preocupante."},
+{q:"La fuente de datos que mejor permite comparar menores condenados según sexo, edad y nacionalidad es:",opts:["La Memoria de la FGE, por su detalle narrativo","El Anuario MIR, por su exhaustividad policial","Las estadísticas del INE, por su nivel de desagregación","El Portal de Transparencia del Gobierno"],ans:2,exp:"El INE ofrece el mayor nivel de desagregación: distingue por edad, sexo, residencia, nacionalidad, medidas, tipo de infracción y diferencia entre menores condenados e infracciones."},
+{q:"¿Desde qué año el CGPJ establece distinción por sexo en sus estadísticas de menores?",opts:["2000","2007","2015","2018"],ans:2,exp:"Desde 2015 el CGPJ establece una distinción por sexo; desde 2007, por la condición de extranjero del menor."},
+{q:"¿Qué fenómenos delictivos concretos muestran una preocupante tendencia al alza en la delincuencia juvenil?",opts:["Homicidios, robos en vivienda y tráfico de drogas","Violencia filio-parental, abusos sexuales y violencia de género","Estafas informáticas, blanqueo y delitos fiscales","Hurtos, daños y allanamiento de morada"],ans:1,exp:"El temario identifica como preocupantes los aumentos en violencia filio-parental, abusos sexuales y violencia de género, aunque sigue siendo poco importante en el volumen total."},
+{q:"Una 'idea popular' sobre la delincuencia juvenil que las estadísticas desmienten es que:",opts:["Los menores tienen tendencia a cometer delitos en grupo","Los delincuentes jóvenes de hoy son los delincuentes de mañana","La delincuencia juvenil implica cierta falta de madurez","Los delitos patrimoniales son los más frecuentes entre menores"],ans:1,exp:"La idea de que los delincuentes jóvenes de hoy serán los de mañana es desmentida tanto por los estudios de cifra negra (carácter episódico) como por la evidencia empírica de la remisión espontánea."},
+{q:"El Registro Central de Sentencias de Responsabilidad Penal de Menores es titularidad de:",opts:["El Consejo General del Poder Judicial","El INE","El Ministerio de Justicia","La Fiscalía General del Estado"],ans:2,exp:"El Registro Central de Sentencias de Responsabilidad Penal de Menores es titularidad del Ministerio de Justicia, que suscribió el acuerdo de colaboración con el INE en julio de 2007."},
+{q:"Entre los problemas de validez y fiabilidad de las fuentes oficiales NO se encuentra:",opts:["Duplicidades en los datos","Diferencias en la metodología de recogida","Manipulación con fines políticos","Exceso de información sobre la cifra negra"],ans:3,exp:"Precisamente el problema es que las fuentes oficiales OMITEN la cifra negra, no que tengan exceso de información sobre ella. Los demás problemas (duplicidades, metodología, manipulación) sí están recogidos en el temario."},
+{q:"Según las estadísticas de menores condenados por edad (INE 2014), el grupo con mayor número de condenados era:",opts:["14 años (2.558)","15 años (3.416)","16 años (4.223)","17 años (4.851)"],ans:3,exp:"Según los datos del INE de 2014, el grupo de 17 años tiene el mayor número de menores condenados (4.851), lo que confirma que las tasas de delincuencia aumentan con la edad dentro de la minoría."},
+{q:"¿Cuál es la finalidad principal de conocer la delincuencia de menores y su evolución según el temario?",opts:["Satisfacer exigencias estadísticas internacionales","Diseñar, desarrollar y evaluar políticas adecuadas de prevención y persecución","Fundamentar las decisiones de los jueces de menores","Comparar la delincuencia española con la europea"],ans:1,exp:"El temario señala expresamente que conocer la delincuencia de menores y su evolución 'es fundamental para poder diseñar, desarrollar y evaluar las políticas adecuadas para su prevención y persecución'."},
+{q:"¿En qué rango de años desaparecen algunos datos relevantes del Anuario MIR?",opts:["2000-2003","2004-2006","2007-2011","2012-2015"],ans:2,exp:"Entre 2007 y 2011 desaparecen algunos datos relevantes del Anuario MIR, hecho documentado en el artículo citado en el temario 'El misterioso caso de desaparición de las estadísticas policiales españolas'."},
+{q:"¿Cuál es la ventaja de las estadísticas judiciales (INE/CGPJ) frente a las de la FGE y el MIR?",opts:["Son más actualizadas y se publican trimestralmente","Discriminan por edades dentro de la minoría","Incluyen datos sobre cifra negra","Recogen información sobre la reincidencia"],ans:1,exp:"La ventaja más destacada de las estadísticas judiciales (INE/CGPJ) es que discriminan por franjas de edad dentro de la minoría de edad, cosa que no hacen ni las de la FGE ni las del MIR."},
+{q:"En las estadísticas judiciales, la distinción entre 'delito' y 'falta' se mantuvo hasta:",opts:["2007","2010","2015","2018"],ans:2,exp:"La distinción entre delito y falta se mantiene hasta 2015. A partir de la reforma del CP de 2015, las faltas pasan a denominarse 'delitos leves'."},
+{q:"¿Qué fuente permite conocer, además de la delincuencia, las medidas impuestas a los menores en las sentencias?",opts:["Solo el Anuario MIR","La FGE y las estadísticas judiciales (INE/CGPJ)","Solo el Anuario MIR y el INE","Solo la FGE"],ans:1,exp:"Tanto la FGE como las estadísticas judiciales (INE/CGPJ) recogen información sobre las medidas impuestas a menores. El Anuario MIR se centra en detenciones, no en medidas."},
+{q:"Según los datos citados en el temario, el porcentaje de delitos de lesiones según la FGE asciende a:",opts:["9,7%","11,3%","16,7%","30,5%"],ans:2,exp:"Según la FGE, el porcentaje de lesiones es del 16,7% del total de delitos cometidos por menores. El 11,3% corresponde al MIR y el 30,5% al INE."},
+{q:"¿Cuál es el principal problema que presentan las fuentes no oficiales (autoinformes) respecto a su muestra?",opts:["Son demasiado costosas para realizarlas con regularidad","Se basan en muestras de jóvenes escolarizados, excluyendo a los más delincuentes","Solo se aplican en grandes ciudades, sin validez rural","Miden únicamente conductas violentas"],ans:1,exp:"Los autoinformes suelen emplear muestras de jóvenes escolarizados, dejando fuera precisamente al colectivo con tasas más altas de delincuencia, lo que constituye una limitación metodológica importante."},
+{q:"¿Qué aspecto de la delincuencia juvenil resulta especialmente preocupante según el temario, además del robo con violencia?",opts:["El aumento de delitos informáticos","El aumento de lesiones, malos tratos familiares y violencia contra la libertad sexual","El incremento de tráfico de drogas en menores de 16 años","El aumento de homicidios en entornos escolares"],ans:1,exp:"El temario señala que resultan especialmente preocupantes el aumento del porcentaje de lesiones, malos tratos en el ámbito familiar y contra la libertad sexual, así como la violencia filio-parental, los abusos sexuales y la violencia de género."}
+];
+const Q_T2 = [
+{q:"¿Qué metodología emplean los estudios sobre cifra negra en delincuencia juvenil?",opts:["Estadísticas policiales oficiales","Autoinformes (ISRD)","Registros penitenciarios","Entrevistas a víctimas"],ans:1,exp:"Los estudios de cifra negra se basan en autoinformes (International Self Reported Delinquency Study - ISRD), que permiten obtener información directamente de los propios jóvenes sobre su conducta delictiva."},
+{q:"El estudio español sobre cifra negra (Rechea et al., 2008) encuestó a jóvenes de entre:",opts:["10-16 años","14-21 años","16-25 años","12-18 años"],ans:1,exp:"El estudio de Rechea, Barberet, Montañes y Arroyo (2008) encuestó a jóvenes entre 14 y 21 años en varias ciudades españolas."},
+{q:"¿Cuántas encuestas se realizaron en el estudio español de cifra negra?",opts:["1.200","2.100","3.500","5.300"],ans:1,exp:"Se realizaron 2.100 encuestas en ciudades como Madrid, Valencia, Badajoz, Dos Hermanas, Portugalete, Cornellá y Guadalajara."},
+{q:"Según el estudio español, ¿qué porcentaje de adolescentes ha cometido algún acto antisocial o delictivo alguna vez?",opts:["47,4%","67,7%","72,24%","81,1%"],ans:3,exp:"El 81,1% de los adolescentes encuestados ha cometido un acto antisocial o delictivo alguna vez. El 72,24% lo ha hecho en el último mes o año."},
+{q:"La principal ventaja de los autoinformes frente a las estadísticas oficiales es que:",opts:["Son más baratos de elaborar","Proporcionan información sobre toda la población juvenil, no solo la que detecta el sistema","Son más precisos sobre la tipología delictiva","Permiten identificar a los autores de delitos no denunciados"],ans:1,exp:"La principal ventaja es que proporcionan información sobre toda la población juvenil y no solo sobre la que identifica el sistema, revelando así la cifra negra."},
+{q:"¿Cuál es la principal limitación metodológica de los autoinformes?",opts:["Los jóvenes mienten sistemáticamente","Se basan en muestras de escolarizados, excluyendo a los más delincuentes","Solo pueden aplicarse en zonas urbanas","No permiten analizar por sexo ni edad"],ans:1,exp:"Por razones de oportunidad, los autoinformes se emplean con muestras de jóvenes escolarizados, dejando fuera al colectivo con tasas más altas de delincuencia, lo que limita su representatividad."},
+{q:"Según el estudio español de cifra negra, solo el ___% de encuestados participó en una pelea en el último año:",opts:["22,1%","8,1%","5,0%","15,3%"],ans:1,exp:"Solo el 8,1% de los encuestados participó en una pelea en el último año, aunque el 22,1% lo había hecho alguna vez en su vida. El resto de conductas violentas y contra la propiedad no superan el 5%."},
+{q:"¿En qué porcentaje se mueve la cifra negra de la delincuencia juvenil según los estudios?",opts:["Entre el 20% y el 40%","Entre el 40% y el 60%","Entre el 60% y el 90%","Más del 90%"],ans:2,exp:"La cifra negra se mueve entre el 60% y el 90%, dependiendo de lo que mida el estudio. La mayoría miden comportamientos antisociales que no son delitos propiamente dichos."},
+{q:"Una crítica al estudio español de Rechea et al. es que:",opts:["No distingue por sexo","Incluye el consumo de drogas, que no es delito, distorsionando los datos","Solo encuestó a jóvenes de Madrid","No incluye datos de menores de 16 años"],ans:1,exp:"Se critica que los autores incluyeron el consumo de drogas (conducta no delictiva) en el porcentaje, lo que podría distorsionar los datos sobre el alcance de la delincuencia juvenil en España. Por el contrario, no incluyen conductas como consumir alcohol o faltar a clase."},
+{q:"Según los estudios de cifra negra, la diferencia de delincuencia entre sexos respecto a las estadísticas oficiales:",opts:["Se amplía: los chicos delinquen proporcionalmente mucho más","Se reduce: la brecha entre chicos y chicas es menor","Desaparece: chicos y chicas delinquen igual","Se invierte: las chicas delinquen más según los autoinformes"],ans:1,exp:"Los estudios de cifra negra reducen la diferencia entre sexos respecto a las estadísticas oficiales. En España: 67,7% chicos vs 47,4% chicas; en Alemania: 71,6% chicos vs 51,7% chicas."},
+{q:"Según el estudio de Colonia y Friburgo (1999), ¿qué porcentaje de chicas delinque al menos una vez en su vida?",opts:["41,6%","51,7%","61,2%","69,0%"],ans:1,exp:"El estudio alemán de Colonia y Friburgo (1999) reveló que el 51,7% de las chicas delinque al menos una vez en su vida. El 71,6% corresponde a los chicos."},
+{q:"El estudio longitudinal de Duisburg (2010) señaló que el pico máximo de comisión de delitos tiene lugar a los:",opts:["12-13 años","14-15 años","16-17 años","18-19 años"],ans:1,exp:"Según el estudio longitudinal de Duisburg (2010), el pico máximo de comisión de delitos tiene lugar a los 14-15 años."},
+{q:"La primera característica de la delincuencia juvenil según la cifra negra (EXAMEN) es su 'normalidad estadística'. Esto significa que:",opts:["Es normal que los jóvenes delinquentes ingresen en el sistema de justicia","Es estadísticamente normal que los jóvenes cometan delitos; lo anormal es que entren en el sistema","La comisión de delitos graves es frecuente en la adolescencia","Los jóvenes cometen delitos similares a los adultos"],ans:1,exp:"La 'normalidad' estadística implica que la comisión de hechos delictivos está muy extendida entre jóvenes. Lo que no es normal es que entren en el sistema de la Administración de Justicia; la delincuencia juvenil no registrada es la regla, no la excepción."},
+{q:"La 'ubicuidad' como característica de la delincuencia juvenil implica que:",opts:["Se comete principalmente en lugares públicos","Se da en ambos sexos, todas las clases sociales y contextos","Se distribuye uniformemente en todas las franjas de edad","Afecta solo a zonas urbanas y periféricas"],ans:1,exp:"La ubicuidad significa que la delincuencia juvenil es omnipresente: se da en ambos sexos, en todas las clases sociales, en distintos entornos. Refuta la idea de que solo afecta a estratos bajos."},
+{q:"El 'carácter episódico' de la delincuencia juvenil implica que:",opts:["Los jóvenes cometen delitos de forma esporádica y en épocas del año concretas","La mayoría deja de delinquir de forma espontánea al llegar a la edad adulta","Los episodios delictivos son siempre hechos aislados sin conexión entre sí","La delincuencia se concentra en episodios puntuales de crisis familiar"],ans:1,exp:"El carácter episódico significa que la delincuencia es pasajera y propia de la adolescencia: la mayoría deja de delinquir espontáneamente al llegar a la edad adulta (remisión espontánea), lo que contradice la idea de que los delincuentes jóvenes lo serán siempre."},
+{q:"¿Qué porcentaje de menores delincuentes continúa delinquiendo hasta la edad adulta ('delincuentes persistentes')?",opts:["Alrededor del 5%","Entre el 15 y el 20%","Entre el 25 y el 30%","Más del 40%"],ans:0,exp:"Solo un pequeño grupo, en torno al 5% (variando según el estudio entre 5-9%), continúa cometiendo delitos hasta la edad adulta. Este grupo reducido es responsable de la mitad de los delitos cometidos."},
+{q:"La teoría de la 'doble trayectoria' de Terrie E. Moffitt distingue entre:",opts:["Delincuentes ocasionales y delincuentes profesionales","Jóvenes con comportamiento antisocial limitado a la adolescencia y jóvenes con comportamiento antisocial persistente a lo largo de la vida","Delincuentes primarios y reincidentes según el número de detenciones","Delincuentes violentos y no violentos según el perfil criminológico"],ans:1,exp:"Moffitt plantea dos tipos: (1) jóvenes cuyo comportamiento antisocial se limita a la adolescencia (causa: brecha entre madurez biológica y social) y (2) jóvenes con comportamiento antisocial persistente (con problemas neuropsicopatológicos)."},
+{q:"Según Moffitt, los delincuentes persistentes se caracterizan por presentar:",opts:["Niveles educativos bajos y escasa integración laboral","Problemas neuropsicopatológicos como pobreza verbal, hiperactividad y falta de atención","Exclusivamente factores socioeconómicos desfavorables","Trayectorias delictivas que comienzan siempre en la adolescencia tardía"],ans:1,exp:"Según Moffitt, los delincuentes persistentes presentan problemas neuropsicopatológicos (pobreza verbal, hiperactividad, falta de atención, agresividad) y comienzan a delinquir a una edad más temprana."},
+{q:"El estudio de Duisburg DESMIENTE que:",opts:["Las chicas delinquen menos que los chicos","La comisión de un delito a edad temprana sea indicio de continuidad delictiva en la adolescencia","Los factores familiares influyan en la delincuencia","El grupo de iguales sea un factor de riesgo relevante"],ans:1,exp:"El estudio de Duisburg sobre la carrera criminal desmiente que la comisión de un delito a una edad temprana sea un indicio de continuidad delictiva durante la adolescencia, apoyando el carácter episódico y los instrumentos desjudicializadores."},
+{q:"La 'remisión espontánea' hace referencia a:",opts:["La denuncia espontánea de delitos por parte de los jóvenes","El abandono espontáneo de la actividad delictiva al llegar a la edad adulta","La reducción espontánea de las penas en menores reincidentes","La resolución extrajudicial de conflictos sin intervención judicial"],ans:1,exp:"La remisión espontánea es el fenómeno por el que la mayoría de jóvenes delincuentes dejan de cometer delitos de forma espontánea al llegar a la edad adulta, sin necesidad de intervención penal."},
+{q:"Una de las causas del delito juvenil según los estudios criminológicos es el 'desarrollo psicosocial más lento'. ¿Qué autores lo destacan?",opts:["Moffitt y Farrington","Steinberg y Scott","Rechea y Barberet","Thornberry y Loeber"],ans:1,exp:"Steinberg y Scott destacan que las partes del cerebro que controlan los impulsos no están desarrolladas en la adolescencia, lo que lleva a infravaluar situaciones de riesgo y ser más propenso a comportamientos de riesgo."},
+{q:"En el estudio de Duisburg, respecto a la delincuencia de menores de origen turco, se concluye que:",opts:["Delinquen significativamente más que los alemanes en todos los delitos","No delinquen más que el resto de los encuestados","Solo delinquen más en delitos violentos","Presentan mayor reincidencia pero menor gravedad delictiva"],ans:1,exp:"El estudio de Duisburg concluye que los adolescentes de origen turco no delinquen más que el resto. Se atribuye a sus valores tradicionales, menor consumo de alcohol y drogas, y participación educativa similar a los alemanes en Duisburg."},
+{q:"Según los datos de porcentaje de delincuencia femenina del MIR, la evolución entre 2001 y 2018 fue de:",opts:["Del 3,2% al 8,5%","Del 8,5% al 18,13%","Del 15% al 25%","Del 20% al 30%"],ans:1,exp:"Según el Anuario del MIR, la delincuencia femenina pasó del 8,5% en 2001 al 18,13% en 2018, lo que revela un incremento sostenido en los últimos 20 años."},
+{q:"¿Qué factor familiar incrementa al 60% (frente al 38% de familias no violentas) el riesgo de que menores se impliquen en actos violentos?",opts:["Separación de los progenitores","Presencia de violencia doméstica, clima hostil o maltrato infantil","Bajo nivel socioeconómico de la familia","Escolarización tardía del menor"],ans:1,exp:"El estudio de Thornberry (1994) muestra que el porcentaje de menores implicados en actos violentos sube al 60% cuando hay violencia doméstica, clima familiar hostil o maltrato infantil, frente al 38% en familias no violentas. Sube al 89% con los tres factores."},
+{q:"El factor de riesgo del entorno social que DUPLICA el riesgo de delincuencia es:",opts:["Residir en un barrio con alto desempleo","Pertenecer a una pandilla","Tener fracaso escolar","Ser rechazado por los profesores"],ans:1,exp:"Según el estudio alemán, el riesgo de delincuencia se duplica cuando el menor pertenece a una pandilla, siendo mucho más elevado si los miembros de esa pandilla cometen delitos."},
+{q:"Los estudios de cifra negra sobre las características de la delincuencia por sexo revelan que:",opts:["Las chicas comienzan a delinquir más tarde y lo dejan más tarde","Las chicas comienzan a delinquir antes y lo dejan antes que los chicos","Chicos y chicas siguen trayectorias delictivas idénticas","Los chicos comienzan antes pero las chicas tardan más en abandonar"],ans:1,exp:"Según los estudios de cifra negra (especialmente Duisburg), las chicas empiezan cometiendo delitos antes y dejan de cometerlos antes que los chicos."},
+{q:"El 'fracaso escolar' en España, según el Ministerio de Educación citado en el temario, se sitúa en torno a:",opts:["10%","20%","30%","40%"],ans:2,exp:"El Ministerio de Educación cifra el fracaso escolar en España en torno al 30%, dato que el temario relaciona con la conexión entre problemas escolares y comisión de hechos delictivos."},
+{q:"La Fiscalía de Huelva aporta el dato de que el ___% de menores presenta problemas de absentismo:",opts:["40%","60%","75%","90%"],ans:3,exp:"Los datos de la Fiscalía de Huelva indican que el 90% de los menores que llegan a la fiscalía presenta problemas de absentismo escolar, lo que corrobora la conexión entre problemas escolares y delincuencia."},
+{q:"¿Cuál de los tres factores familiares de riesgo NO constituye una variable independiente sino que está ligado a otros (madre muy joven, barrio malo, bajo sentimiento de culpabilidad)?",opts:["Violencia en el seno de la familia","Escasa supervisión de los padres","Que los padres realicen conductas desviadas","Separación o divorcio de los progenitores"],ans:2,exp:"El factor de que los padres u otros familiares realicen conductas desviadas no constituye una variable independiente; está unido a otros tres: madre muy joven, residencia en barrio malo y bajo sentimiento de culpabilidad del menor."},
+{q:"En el estudio de Duisburg, 1/8 de los encuestados nombraba como lugar de comisión de hechos delictivos:",opts:["El domicilio familiar","La escuela","El barrio o entorno próximo","Los centros comerciales"],ans:1,exp:"En el estudio de Duisburg, 1/8 de los encuestados nombraba la escuela como lugar de comisión de los hechos, aunque la mayoría valoraba positivamente la escuela y su relación con los profesores."}
+];
+const Q_T7 = [
+  {
+    q: "Según el art. 7.3 LORRPM, el juez NO puede imponer:",
+    opts: [
+      "Dos medidas de distinto tipo de forma acumulada",
+      "Más de una medida de la misma clase",
+      "Una medida de internamiento junto a libertad vigilada",
+      "Medidas ambulatorias combinadas entre sí"
+    ],
+    ans: 1,
+    exp: "El art. 7.3 LORRPM prohíbe expresamente imponer más de una medida del mismo tipo, no la acumulación de medidas de distinto tipo."
+  },
+  {
+    q: "El internamiento terapéutico se aplica obligatoriamente (sin posibilidad de otra medida) cuando:",
+    opts: [
+      "El menor tiene TDAH diagnosticado",
+      "Concurre una causa de inimputabilidad del CP (art. 9.5 LORRPM)",
+      "El menor reincide en delito grave",
+      "El equipo técnico lo recomienda expresamente"
+    ],
+    ans: 1,
+    exp: "El art. 9.5 LORRPM establece que si concurre causa de inimputabilidad, el internamiento terapéutico (o tratamiento ambulatorio) es obligatorio, sin aplicarse de forma conjunta."
+  },
+  {
+    q: "La permanencia de fin de semana tiene un máximo de:",
+    opts: [
+      "24 horas por fin de semana",
+      "36 horas; puede acumularse en un solo periodo de internamiento",
+      "36 horas; NO cabe acumulación en un solo periodo de internamiento",
+      "48 horas para mayores de 16 años"
+    ],
+    ans: 2,
+    exp: "La medida permite un máximo de 36h (viernes noche a domingo noche) y expresamente NO cabe acumular todas las permanencias en un solo período de internamiento."
+  },
+  {
+    q: "La Circular FGE 9/2011 y el TS (2012) interpretaron que el segundo período de libertad vigilada en el internamiento es:",
+    opts: [
+      "Obligatorio en todos los casos sin excepción",
+      "Facultativo solo para menores de 14-15 años",
+      "Facultativo en los casos más graves (arts. 10.1.b y 10.2)",
+      "Suprimible únicamente con acuerdo del equipo técnico"
+    ],
+    ans: 2,
+    exp: "Aunque la regla general son dos períodos (internamiento + LV), la Circular FGE 9/2011 y el TS en 2012 declararon que en los supuestos más graves (arts. 10.1.b y 10.2) la libertad vigilada es facultativa."
+  },
+  {
+    q: "¿Qué diferencia fundamental existe entre las tareas socioeducativas y las prestaciones en beneficio de la comunidad?",
+    opts: [
+      "Las prestaciones son retribuidas; las tareas no",
+      "Las tareas tienen carácter formativo en beneficio propio; las prestaciones benefician a terceros",
+      "Las tareas requieren consentimiento del menor; las prestaciones no",
+      "Las prestaciones pueden imponerse solo a mayores de 16 años"
+    ],
+    ans: 1,
+    exp: "La distinción clave es que las tareas socioeducativas tienen carácter formativo en beneficio del propio menor, mientras que las PBC suponen actividades en beneficio de terceros o de la comunidad."
+  },
+  {
+    q: "En el régimen de internamiento semiabierto:",
+    opts: [
+      "El menor reside en la comunidad y solo duerme en el centro",
+      "El menor reside en el centro y parte de las actividades las realiza en la comunidad",
+      "El menor realiza todas las actividades en el centro pero puede salir los fines de semana",
+      "Solo se aplica en internamiento terapéutico"
+    ],
+    ans: 1,
+    exp: "En el régimen semiabierto el menor reside en el centro, pero parte de las actividades se realizan en la comunidad, condicionadas a su evolución. El juez puede suspender las salidas."
+  },
+  {
+    q: "Según el art. 10.2 LORRPM (delitos de extrema gravedad: arts. 138, 139, 179, 180, 571-580 CP), para un menor de 16-17 años la medida máxima de internamiento cerrado es:",
+    opts: [
+      "6 años",
+      "8 años en una infracción; hasta 10 años en concurso",
+      "5 años con libertad vigilada obligatoria de hasta 3 años",
+      "Igual que para un adulto en el CP"
+    ],
+    ans: 1,
+    exp: "Para 16-17 años el art. 10.2 fija hasta 8 años de internamiento cerrado (10 en concurso de delitos del mismo artículo), más libertad vigilada de hasta 5 años."
+  },
+  {
+    q: "La medida de inhabilitación absoluta, en cuanto a su fundamento, parece reservada para:",
+    opts: [
+      "Delitos contra la vida cometidos con premeditación",
+      "Delitos de terrorismo (introducida por reforma anti-terrorismo)",
+      "Cualquier delito grave del art. 9.2 LORRPM",
+      "Reincidentes en internamiento cerrado"
+    ],
+    ans: 1,
+    exp: "La inhabilitación absoluta no responde a criterios educativos y, aunque no se diga expresamente en la ley, parece solo aplicable en delitos de terrorismo, pues fue introducida por una reforma orientada a combatirlo."
+  },
+  {
+    q: "La convivencia con otra persona, familia o grupo educativo NO requiere:",
+    opts: [
+      "Consentimiento de la persona, familia o grupo educativo",
+      "Opinión favorable de los representantes del menor",
+      "Consentimiento del propio menor",
+      "Oír al menor sobre la selección de la persona o familia"
+    ],
+    ans: 2,
+    exp: "El art. 19 del Reglamento 1774/2004 no exige el consentimiento del menor para imponer la medida, aunque sí se requiere oírle, consentimiento del acogedor y opinión favorable de los representantes legales."
+  },
+  {
+    q: "¿Cuál es el límite máximo de horas de PBC para menores de 14-15 años según el art. 10.1 LORRPM?",
+    opts: [
+      "100 horas (regla general del art. 9.3)",
+      "150 horas",
+      "200 horas",
+      "No existe límite específico para este tramo de edad"
+    ],
+    ans: 1,
+    exp: "El art. 10.1 LORRPM establece para menores de 14-15 años un máximo de 150 horas de PBC (frente a las 100h de la regla general del art. 9.3 y a las 200h para 16-17 años)."
+  },
+  {
+    q: "El tratamiento ambulatorio NO debe aplicarse junto con:",
+    opts: [
+      "Libertad vigilada",
+      "Prohibición de aproximación",
+      "Internamiento en régimen cerrado",
+      "Permanencia de fin de semana"
+    ],
+    ans: 2,
+    exp: "El internamiento cerrado, por su propia naturaleza restrictiva, hace que lo procedente sea el internamiento terapéutico y no el tratamiento ambulatorio. Combinarlos carecería de lógica y sobrecargaría al menor."
+  },
+  {
+    q: "Respecto al período de libertad vigilada tras el internamiento (art. 7.2 LORRPM), el juez:",
+    opts: [
+      "Puede fijar únicamente la duración total sin desglosar cada período",
+      "Debe expresar en sentencia la duración de cada uno de los dos períodos",
+      "Solo fija el internamiento; la LV la determina el equipo técnico durante la ejecución",
+      "No está obligado a motivar la duración si hay reincidencia"
+    ],
+    ans: 1,
+    exp: "El art. 7.2 obliga al Juez de Menores a fijar en sentencia la duración de ambos períodos (internamiento + LV). La doctrina (Feijoó) critica la dificultad de prever la evolución y propone fijar mínimos y máximos."
+  },
+  {
+    q: "Según el principio de subsidiariedad en la LORRPM, este principio:",
+    opts: [
+      "Aparece de forma explícita y directa en el articulado de la ley",
+      "Se echa en falta una referencia directa; solo se infiere del art. 7.1",
+      "Solo vincula al Estado, no al juez, según la Convención de Derechos del Niño",
+      "Fue eliminado por la reforma de la LO 8/2006"
+    ],
+    ans: 1,
+    exp: "Se critica que la LORRPM no contiene una referencia directa al principio de subsidiariedad. El art. 7.1 lo sugiere al ordenar las medidas 'según la restricción de derechos que suponen', pero no lo consagra expresamente."
+  },
+  {
+    q: "¿Cuándo se recomienda el internamiento terapéutico según las pautas estudiadas?",
+    opts: [
+      "Siempre que el menor sea diagnosticado con cualquier trastorno de conducta",
+      "Cuando la conducta grave está vinculada a salud mental o adicciones y el tratamiento ambulatorio no es aconsejable",
+      "Como medida preferente frente al internamiento ordinario en menores reincidentes",
+      "Únicamente cuando la causa de inimputabilidad ha sido acreditada por perito judicial"
+    ],
+    ans: 1,
+    exp: "Se recomienda cuando la infracción grave está directamente vinculada a un problema de salud mental o adicción y se considera que la prioridad es abordarlo, siendo necesario un contexto contenedor que imposibilita el tratamiento ambulatorio."
+  },
+  {
+    q: "El centro de día como medida (art. 7.1.f LORRPM) se caracteriza porque:",
+    opts: [
+      "El menor reside en el centro de día y regresa al domicilio solo los fines de semana",
+      "El menor reside en su domicilio y acude al centro a actividades formativas, educativas o de ocio",
+      "Es equivalente a la libertad vigilada con reglas de conducta",
+      "Requiere que el centro sea de carácter terapéutico"
+    ],
+    ans: 1,
+    exp: "En la asistencia a centro de día el menor reside en su domicilio habitual y acude a un centro integrado en la comunidad para actividades de apoyo, educativas, formativas, laborales o de ocio."
+  },
+  {
+    q: "La medida de amonestación debe realizarse:",
+    opts: [
+      "Por escrito y notificada al menor en presencia de sus padres únicamente",
+      "Verbalmente, de forma personal (no colectiva), inmediatamente tras la audiencia",
+      "Antes de dictar sentencia, como advertencia previa",
+      "Solo puede aplicarse en delitos leves"
+    ],
+    ans: 1,
+    exp: "La amonestación debe ser personal (nunca colectiva), verbal (en lenguaje sencillo y comprensible), y se ejecuta inmediatamente al finalizar la audiencia para maximizar su valor educativo."
+  },
+  {
+    q: "¿Qué trastorno presenta mayor prevalencia (24%) entre los menores en internamiento según los datos del temario?",
+    opts: [
+      "Trastorno Disocial",
+      "Trastorno Negativista Desafiante",
+      "Trastornos asociados al consumo de sustancias psicotrópicas",
+      "TDAH de tipo combinado"
+    ],
+    ans: 2,
+    exp: "Los trastornos asociados al consumo de sustancias psicotrópicas tienen una prevalencia del 24% en la población de menores con medida de internamiento, seguidos de los trastornos disociales con el 18%."
+  },
+  {
+    q: "En la regla general de duración del art. 9.3 LORRPM, el máximo de permanencias de fin de semana es:",
+    opts: [
+      "6 fines de semana",
+      "8 fines de semana",
+      "12 fines de semana",
+      "16 fines de semana"
+    ],
+    ans: 1,
+    exp: "La regla general del art. 9.3 establece un máximo de 8 fines de semana para la permanencia de fin de semana (frente a los 12 para 14-15 años y 16 para 16-17 años en el art. 10.1)."
+  },
+  {
+    q: "Según la lógica del temario, ¿por qué es incorrecta la interpretación del TS que hace facultativa la LV en casos del art. 10?",
+    opts: [
+      "Porque el TS carece de competencia en materia de menores",
+      "Porque la LV tiene mayor eficacia educativa en internamientos cortos y en contextos semiabiertos que en condenas largas con mayor aislamiento",
+      "Porque la LO 8/2006 derogó expresamente la facultad del juez de omitir el segundo período",
+      "Porque la Circular FGE 9/2011 fue declarada nula por la AN"
+    ],
+    ans: 1,
+    exp: "Si la LV busca la incorporación paulatina a la sociedad, carece de sentido aplicarla en internamientos cortos o semiabiertos y omitirla precisamente en las condenas más largas, donde el aislamiento es mayor y la reinserción más necesaria."
+  },
+  {
+    q: "La privación del permiso de conducir como medida puede ser:",
+    opts: [
+      "Solo principal, nunca accesoria",
+      "Solo accesoria, nunca principal",
+      "Principal o accesoria",
+      "Solo aplicable a mayores de 16 años con permiso vigente"
+    ],
+    ans: 2,
+    exp: "El art. 8.4 del Reglamento y la regulación legal permiten que la privación del permiso de conducir sea tanto medida principal como accesoria, aplicable cuando el delito se comete con vehículo o armas."
+  },
+  {
+    q: "Respecto a los criterios del art. 7.3 LORRPM para elegir la medida, ¿cuál NO figura expresamente?",
+    opts: [
+      "La personalidad del menor",
+      "Las circunstancias familiares y sociales",
+      "La gravedad del antecedente penal del responsable civil",
+      "La edad del menor en el momento de dictar sentencia"
+    ],
+    ans: 2,
+    exp: "El art. 7.3 menciona la prueba y valoración jurídica de los hechos, la edad, las circunstancias familiares y sociales, y la personalidad e interés del menor. La gravedad del antecedente del responsable civil no es criterio legal."
+  },
+  {
+    q: "En Andalucía (2023), el centro de Granada (Genil) tiene 46 plazas. ¿Cuántas son de internamiento terapéutico masculino?",
+    opts: [
+      "14",
+      "12",
+      "8",
+      "24"
+    ],
+    ans: 2,
+    exp: "El centro Genil (Granada) cuenta con 24 plazas masculinas, 14 femeninas y 8 de internamiento masculino terapéutico, totalizando 46 plazas."
+  },
+  {
+    q: "La prestación en beneficio de la comunidad (PBC) NO requiere el consentimiento del menor para ser impuesta. Si el menor rechaza la ejecución:",
+    opts: [
+      "Se impone de forma coercitiva con apoyo de las fuerzas de seguridad",
+      "Se impone la medida alternativa prevista por el juez en sentencia",
+      "Se transforma automáticamente en tareas socioeducativas",
+      "El juez puede convertirla en internamiento de fin de semana sin nueva audiencia"
+    ],
+    ans: 1,
+    exp: "La ley prevé una incongruencia: no exige consentimiento para imponer la PBC, pero si el menor no consiente la ejecución, se impone otra medida. Por ello el juez normalmente prevé una medida alternativa en sentencia."
+  },
+  {
+    q: "Las reglas de conducta de la libertad vigilada tienen como único límite:",
+    opts: [
+      "No superar 7 reglas acumuladas",
+      "No atentar contra la dignidad del menor",
+      "No interferir con la escolarización obligatoria",
+      "No implicar contacto con víctimas o sus familiares"
+    ],
+    ans: 1,
+    exp: "El único límite explícito para las reglas de conducta en la libertad vigilada es que no atenten contra la dignidad del menor. El juez puede imponer cualesquiera otras que estime convenientes para la reinserción social."
+  },
+  {
+    q: "Según la criminología y los estudios empíricos citados en el temario, ¿qué afirmación es correcta?",
+    opts: [
+      "Las medidas de internamiento son las más eficaces contra la reincidencia",
+      "Las medidas pedagógicas son más eficaces contra la reincidencia que el internamiento",
+      "La intensidad de la intervención penal no guarda relación con la reincidencia futura",
+      "El internamiento cerrado garantiza menor reincidencia que la libertad vigilada"
+    ],
+    ans: 1,
+    exp: "Los estudios empíricos citados demuestran que las medidas pedagógicas son más eficaces contra la reincidencia, y que cuanto más intensa es la intervención penal, más negativa es la influencia en el futuro del menor."
+  },
+  {
+    q: "Cuando las obligaciones de la medida de alejamiento impiden al menor convivir con sus padres, ¿quién actúa?",
+    opts: [
+      "El equipo técnico del juzgado, que asume la tutela provisional",
+      "El Ministerio Fiscal, que remite testimonio a la entidad pública de protección del menor",
+      "El Juez de Vigilancia Penitenciaria, adaptando las condiciones de la medida",
+      "Los Servicios Sociales municipales, de oficio"
+    ],
+    ans: 1,
+    exp: "Si las obligaciones de alejamiento o comunicación imposibilitan la convivencia familiar, el MF debe remitir testimonio a la entidad pública de protección del menor (conforme a la LO 1/1996), que promoverá las medidas de protección adecuadas."
+  },
+  {
+    q: "La medida de asistencia a centro de día en la práctica de las CCAA se configura como:",
+    opts: [
+      "Una medida autónoma con centros exclusivos para menores infractores",
+      "Un espacio donde se ejecutan libertad vigilada, PBC y tareas socioeducativas",
+      "La misma medida que el internamiento en régimen abierto",
+      "Un recurso reservado para menores con trastornos de conducta diagnosticados"
+    ],
+    ans: 1,
+    exp: "En la práctica de las CCAA, el centro de día no es tanto una medida autónoma sino un espacio donde se ejecutan conjuntamente medidas como la libertad vigilada, las PBC y las tareas socioeducativas."
+  },
+  {
+    q: "Un menor de 16 años comete un delito del art. 10.1 con extrema gravedad apreciándose reincidencia. El juez:",
+    opts: [
+      "Puede imponer hasta 6 años de internamiento cerrado más LV de 1 a 5 años de forma potestativa",
+      "Deberá imponer internamiento cerrado de 1 a 6 años + LV con asistencia educativa de 1 a 5 años",
+      "Deberá imponer internamiento cerrado de 1 a 8 años + LV de hasta 5 años",
+      "Solo podrá aplicar medidas ambulatorias si es su primer delito grave"
+    ],
+    ans: 1,
+    exp: "En casos de extrema gravedad con reincidencia del art. 10.1 (menores de 16-17 años), el juez DEBE (obligatorio) imponer internamiento cerrado de 1 a 6 años más LV con asistencia educativa de 1 a 5 años."
+  },
+  {
+    q: "Feijoó Sánchez propone para el problema de menores que trabajan los fines de semana durante la permanencia de fin de semana:",
+    opts: [
+      "Sustituir la medida por tareas socioeducativas entre semana",
+      "Computar el tiempo de trabajo y desplazamiento como cumplimiento, o cumplir en fines de semana alternos",
+      "Solicitar al juez un aplazamiento hasta que finalice el contrato laboral",
+      "Transformar la medida en arresto domiciliario nocturno los días laborables"
+    ],
+    ans: 1,
+    exp: "Ante el vacío legal (la ley no prevé cumplimiento entre semana), Feijoó propone computar el tiempo de trabajo y desplazamiento como cumplido, o bien cumplir la medida en fines de semana alternos, ya que la ley no exige que sean consecutivos."
+  },
+  {
+    q: "¿En cuál de estas situaciones el juez de menores debería, según los criterios criminológicos del temario, concluir el procedimiento SIN imponer medida alguna?",
+    opts: [
+      "Cuando el menor ha cometido delito leve por primera vez",
+      "Cuando del análisis de todos los datos no se desprende déficit educativo alguno",
+      "Cuando la familia tiene capacidad de control y supervisión suficiente",
+      "Cuando el menor expresa arrepentimiento espontáneo ante el juez"
+    ],
+    ans: 1,
+    exp: "Si el análisis no revela déficit educativo, los estudios empíricos demuestran que no todo delito de menor equivale a necesidad de corrección. En ese caso el juez debe concluir sin imponer medida, pues la intervención penal carecería de fundamento preventivo-especial."
+  },
+  {
+    q: "Respecto a la inhabilitación absoluta para menores de 14-15 años por delitos de terrorismo (art. 10.3), su duración:",
+    opts: [
+      "Es la misma que el internamiento impuesto, sin poder superarlo",
+      "Es proporcionalmente determinada y puede ser más larga que el propio internamiento",
+      "Está fijada en un máximo de 5 años inamovible",
+      "Solo se aplica de forma accesoria a la libertad vigilada"
+    ],
+    ans: 1,
+    exp: "El art. 10.3 establece que la inhabilitación absoluta se determina proporcionalmente a la gravedad del delito y circunstancias, y puede durar entre 4 y 15 años, lo que excede la duración del propio internamiento."
+  }
+];
+const Q_T8 = [
+{q:"¿Cuál es el principio que faculta al MF a apartarse del procedimiento penal ya iniciado buscando soluciones alternativas?",opts:["Principio de legalidad estricta","Principio de oportunidad como vehículo de desjudicialización","Principio acusatorio puro","Principio de proporcionalidad reforzado"],ans:1,exp:"El principio de oportunidad permite al MF apartar al menor del procedimiento penal ya iniciado (desjudicialización) o evitar intervenir, adoptando soluciones alternativas donde la víctima también es protagonista."},
+{q:"En el sistema de la LORRPM, el Juez de Menores actúa en la fase de instrucción como:",opts:["Director de la investigación","Juez de garantías que controla la instrucción sin dirigirla","Responsable de proponer medidas al MF","Fiscal de apoyo en la acusación"],ans:1,exp:"En la fase de instrucción el Juez de Menores es un 'juez de garantías': no dirige la instrucción sino que la controla. La STC 60/1995 despejó las dudas de imparcialidad señalando que su labor es 'netamente procesal y sometida al principio de contradicción'."},
+{q:"¿A qué artículo de la LORRPM remite la regulación del principio acusatorio puro?",opts:["Art. 4","Art. 6","Art. 8.1","Art. 22"],ans:2,exp:"El art. 8.1 LORRPM recoge el principio acusatorio puro bajo el que actúa el Ministerio Fiscal en el proceso de menores."},
+{q:"¿Cuál de estos actores NO figura en la lista de actores de la Administración de Justicia del Tema 8?",opts:["Equipo técnico","Entidades públicas de protección","El Defensor del Menor","Policía judicial"],ans:2,exp:"El Defensor del Menor no figura en la lista de actores del proceso penal de menores del temario. Los actores son: Juez de Menores, MF, Equipo técnico, Entidades públicas, Menor, Letrado, Perjudicado y Policía judicial."},
+{q:"La STC 60/1995, de 16 de marzo, resolvió la duda de imparcialidad del Juez de Menores señalando que:",opts:["El Juez debe abstenerse de conocer si ha intervenido en la instrucción","Su labor en instrucción es netamente procesal y sometida al principio de contradicción, no instructora","El Juez de Menores debe ser sustituido por otro en el juicio oral","La instrucción por el MF viola el derecho a un juez imparcial"],ans:1,exp:"La STC 60/1995 despejó las dudas de imparcialidad al señalar que la labor del Juez de Menores en instrucción 'no es instructora o policial... netamente procesal y sometida al principio de contradicción'."},
+{q:"El Ministerio Fiscal en el proceso de menores tiene un doble rol que NO es concurrente sino:",opts:["Paralelo: puede acusar y proteger simultáneamente","Sucesivo: primero es instructor/protector y luego acusador","Alternativo: elige entre proteger o acusar según el caso","Complementario: actúa junto al Juez en ambas fases"],ans:1,exp:"Los roles del MF no son concurrentes sino sucesivos: primero actúa como instructor sometido al principio de imparcialidad y como protector de derechos del menor; después, en la fase de acusación, en defensa de la legalidad."},
+{q:"El principio de legalidad procesal exige que las sanciones estén recogidas en la ley (art. 7 LORRPM). Respecto a la proporcionalidad:",opts:["Debe aplicarse con el mismo rigor que en adultos","Debe aplicarse con prudencia","No es aplicable en el derecho penal de menores","Es sustituida por el principio del superior interés del menor"],ans:1,exp:"El temario señala expresamente que el principio de proporcionalidad 'se debe aplicar con prudencia' en el proceso de menores, dada la finalidad preventivo-especial del sistema."},
+{q:"La competencia territorial del Juez de Menores sigue la regla general del:",opts:["Forum domicilii (domicilio del menor)","Forum delicti commissi (lugar de comisión del delito)","Forum rei sitae (lugar donde se encontraron las pruebas)","Forum conexitatis (delitos conexos)"],ans:1,exp:"La regla general es el forum delicti commissi: el Juez del lugar donde se haya cometido el delito. Para delitos conexos rige el principio del domicilio del menor (forum domicilii), que no sigue los criterios de la LECRIM."},
+{q:"El 'derecho a la última palabra del menor' se ejerce:",opts:["Antes de practicarse la prueba, como declaración inicial","Al final del juicio, tras la práctica de la prueba y las conclusiones de las partes","En cualquier momento del juicio oral a petición del menor","Solo en la fase de instrucción ante el MF"],ans:1,exp:"El derecho a la última palabra del menor se ejerce al final del juicio, tras la práctica de la prueba y las conclusiones finales de todas las partes. No es un interrogatorio; solo queda dictar sentencia."},
+{q:"¿En qué caso el letrado defensor puede reproducir ante el Juez lo que el MF le ha denegado?",opts:["Solo en fase de juicio oral","En cualquier momento del proceso, incluyendo instrucción","Solo durante la fase de recursos","Únicamente si la Acusación Particular lo avala"],ans:1,exp:"El letrado del menor puede proponer y solicitar la práctica de diligencias de investigación necesarias, y puede reproducir ante el Juez lo que el MF le haya denegado, en cualquier momento del proceso."},
+{q:"Desde la reforma de la LORRPM por LO 8/2006, ¿qué cambio se produjo respecto al papel del MF?",opts:["El MF perdió la facultad de instrucción","El MF comparte papel principal con la Acusación Particular","El MF asumió también la ejecución de sentencias","El MF fue sustituido por el Juez como titular de la acción pública"],ans:1,exp:"Desde la reforma de la LO 8/2006, el MF comparte su papel principal con la Acusación Particular, que puede ejercer la acción penal además de la civil."},
+{q:"La acción popular (ej.: plataforma ciudadana) en el proceso penal de menores:",opts:["Está permitida con los mismos requisitos que en adultos","Está excluida expresamente","Solo cabe para delitos contra menores","Solo se permite si la víctima no se ha personado"],ans:1,exp:"La acción popular queda excluida en el proceso penal de menores. Solo cabe la acusación particular de la víctima (o sus representantes) en delitos públicos, semipúblicos y privados."},
+{q:"Si la víctima de un delito de violencia de género fuera menor o incapaz, la acusación particular corresponde a:",opts:["El Ministerio Fiscal exclusivamente","Los padres o representantes legales (o herederos)","El Defensor del Pueblo","El Juez de Guardia"],ans:1,exp:"Si la víctima fuera menor o incapaz, la acción particular le corresponde a los padres o representantes legales (o herederos), tal como recoge la LORRPM en sus arts. 4, 18, 19 y 25."},
+{q:"La Acusación Particular en el proceso de menores NO puede:",opts:["Pedir imposición de medidas cautelares","Proponer pruebas sobre circunstancias del menor","Participar en la práctica de pruebas y en la vista","Ser oída en incidentes de modificación de medidas"],ans:1,exp:"La Acusación Particular puede proponer pruebas, pero expresamente NO puede proponer pruebas referentes a las circunstancias personales del menor. Tampoco interviene en la ejecución de las medidas impuestas."},
+{q:"¿Qué norma regula el Estatuto Orgánico del Ministerio Fiscal?",opts:["LO 5/2000","Ley 50/1981, de 30 de diciembre","LOPJ 6/1985","LO 8/2006"],ans:1,exp:"El MF se rige por el Estatuto Orgánico del Ministerio Fiscal, regulado en la Ley 50/1981, de 30 de diciembre."},
+{q:"El Equipo Técnico en el proceso de menores actúa bajo los principios de:",opts:["Obediencia al Juez, especialización y continuidad","Independencia, imparcialidad y profesionalidad","Confidencialidad, imparcialidad y jerarquía","Eficacia, celeridad e integración educativa"],ans:1,exp:"La naturaleza profesional del Equipo Técnico es la de un experto (perito) que actúa bajo independencia, imparcialidad y profesionalidad. Sus informes tienen valor de 'prueba pericial'."},
+{q:"¿Por qué el Equipo Técnico no tiene consideración de 'forenses' con presunción de veracidad?",opts:["Porque la LORRPM así lo estableció expresamente","Porque la LO 9/2000 suprimió la disposición de la LORPM que preveía su creación como cuerpo nacional","Porque el TC declaró inconstitucional su estatuto","Porque dependen orgánicamente del MF y no del poder judicial"],ans:1,exp:"La LO 9/2000 'sobre Medidas Urgentes de Agilización de la Administración de Justicia' (D. Adicional 4ª) suprimió la previsión de la LORPM de crear cuerpos nacionales forenses, de ahí que no tengan esa consideración."},
+{q:"¿Qué cuerpos policiales especializados en menores menciona el temario?",opts:["GRECO (GC) y UDEV (PN)","GRUME (Policía Nacional) y EMUME (Guardia Civil)","UDYCO (PN) y SEPRONA (GC)","GEO (PN) y GAR (GC)"],ans:1,exp:"El temario menciona los Grupos GRUME (Grupos de Menores de la Policía Nacional) y EMUME (Equipo Mujer-Menor de la Guardia Civil), además de los GIP de las policías autonómica y local."},
+{q:"Las entidades públicas de 'protección y reforma' tienen naturaleza:",opts:["Civil o administrativa, para menores infractores bajo 14 años","Penal-educadora, responsables de ejecutar las medidas de la LORRPM","Estrictamente judicial, adscritas a los Juzgados de Menores","Mixta civil-penal, según la edad del menor"],ans:1,exp:"Las entidades públicas de protección y reforma tienen naturaleza penal-educadora y son responsables de ejecutar las medidas de la LORRPM. No deben confundirse con las entidades de protección (naturaleza civil/administrativa), que acogen menores bajo 14 años."},
+{q:"El control efectivo del cumplimiento de las medidas impuestas corresponde exclusivamente a:",opts:["Las entidades públicas de reforma de las CCAA","El Juez de Menores (art. 117.3 CE)","El Ministerio Fiscal","El equipo técnico adscrito al Juzgado"],ans:1,exp:"El control efectivo del cumplimiento de las medidas corresponde exclusivamente al Juez de Menores (art. 117.3 CE), aunque la ejecución material sea competencia de las CCAA. No debe confundirse con la función ejecutora de las entidades públicas."},
+{q:"El art. 22 LORRPM regula los derechos del menor desde:",opts:["La detención policial","La incoación del expediente","La presentación ante el Juez","La celebración del juicio oral"],ans:1,exp:"El art. 22 LORRPM regula los derechos del menor desde la incoación del expediente (apertura del expediente), reconociendo tanto derechos de carácter procesal como asistencial."},
+{q:"El derecho del menor detenido a la 'entrevista reservada' con el abogado NO rige cuando:",opts:["El menor es extranjero sin domicilio conocido","El menor está incomunicado por delitos de terrorismo","El menor es menor de 16 años","La detención dura menos de 6 horas"],ans:1,exp:"El derecho a la entrevista reservada con el abogado no rige para los detenidos incomunicados por delitos de terrorismo, excepción prevista expresamente en el temario."},
+{q:"¿Qué garantía procesal permite al menor detenido presentarse ante el juzgado para controlar la legalidad de su detención policial?",opts:["El recurso de amparo","El habeas corpus","La nulidad de actuaciones","El recurso de reforma"],ans:1,exp:"El procedimiento de Habeas Corpus permite controlar la legalidad de la detención policial (no judicial). Se interpone ante el Juez de Instrucción del lugar de detención o donde se encuentre el menor."},
+{q:"En caso de que las circunstancias aconsejen que los padres no estén presentes durante la detención, ¿quién representará al menor?",opts:["El letrado de oficio designado de urgencia","Un representante del MF distinto al instructor","El equipo técnico adscrito al juzgado","El Defensor del Pueblo o institución análoga de la CA"],ans:1,exp:"Si las circunstancias aconsejan que los padres/tutores/guardadores no estén presentes, un representante del MF distinto al instructor representará al menor durante la detención."},
+{q:"La Policía Judicial, en la fase de investigación de menores, actúa bajo la dirección de:",opts:["El Juez de Menores","El Ministerio Fiscal","La entidad pública de protección","El letrado del menor"],ans:1,exp:"En la fase de investigación, la Policía Judicial actúa bajo la dirección del MF, quien encarga la práctica de diligencias de investigación y la detención de presuntos autores."},
+{q:"¿Qué Reglas internacionales exigen la especialización de los servicios de policía en materia de menores?",opts:["Reglas de La Habana","Reglas de Beijing (regla 12)","Convención de Derechos del Niño, art. 40","Directrices de Riad"],ans:1,exp:"Las Reglas de Beijing (regla 12) exigen la especialización de los servicios de la policía a nivel estatal, autonómico y local para el tratamiento de menores infractores."},
+{q:"¿Qué artículo de la LORRPM recoge los Derechos de las víctimas y perjudicados?",opts:["Art. 2","Art. 4","Art. 8","Art. 22"],ans:1,exp:"El art. 4 LORRPM recoge expresamente los derechos de las víctimas y perjudicados, estableciendo la obligación del MF y del Juez de Menores de velar en todo momento por su protección."},
+{q:"La obligación de los Grupos de Menores de la Brigada de Policía Judicial incluye:",opts:["Solo la elaboración de atestados sobre menores denunciados","Elaborar atestados y vigilar el cumplimiento de la libertad vigilada","Dirigir la investigación bajo supervisión del Juez de Menores","Ejecutar directamente las medidas no privativas de libertad"],ans:1,exp:"Los Grupos de Menores de la Brigada de Policía Judicial elaboran atestados sobre menores denunciados y realizan la vigilancia y seguimiento del cumplimiento de las condiciones de la libertad vigilada y la ejecución de medidas."},
+{q:"¿Qué art. de la LORRPM regula la acusación particular y sus facultades?",opts:["Art. 4","Art. 19","Art. 25","Art. 38"],ans:2,exp:"El art. 25 LORRPM regula la acusación particular y sus facultades: pedir medidas, examinar lo actuado, proponer pruebas (salvo sobre circunstancias del menor), participar en la vista y formular recursos, entre otras."},
+{q:"La víctima de un delito de menores fue privada de ejercitar la acción penal (solo podía la civil) desde la LO 4/1992 hasta:",opts:["La LORRPM 5/2000 original","La reforma LO 8/2006","La reforma LO 4/2015 del Estatuto de la Víctima","La reforma LO 15/2003"],ans:1,exp:"Desde la LO 4/1992 hasta la LORRPM 5/2000 en su redacción original, la víctima solo podía ejercer la acción civil. Fue la reforma de la LO 8/2006 la que introdujo la posibilidad de ejercer la acusación particular."}
+];
+const Q_T9 = [
+{q:"En la jurisdicción de menores, el procedimiento es:",opts:["Variable según la gravedad del delito","Único e igual con independencia del delito cometido","Distinto según la edad del menor (14-15 vs 16-17)","Elegido por el Fiscal según las circunstancias del caso"],ans:1,exp:"En la jurisdicción de menores el procedimiento es único e igual con independencia del delito, regulado en la LO 5/2000. Como derecho supletorio se aplica la LECRIM, en especial el procedimiento abreviado."},
+{q:"La competencia funcional del Juez de Menores se determina por:",opts:["La gravedad del delito en abstracto","Delitos tipificados en el CP cometidos por personas entre 14 y 18 años","Delitos cometidos por personas entre 12 y 18 años","La cuantía de la pena en concreto que solicita el Fiscal"],ans:1,exp:"La competencia funcional se determina por razón de la materia: delitos tipificados en el CP cometidos por personas entre 14 y 18 años. El criterio personal clave es la edad del menor en el momento de comisión de los hechos."},
+{q:"Para delitos conexos en el proceso de menores, la competencia territorial sigue:",opts:["El criterio de la pena mayor, como en la LECRIM","El principio del domicilio del menor (forum domicilii)","El forum delicti commissi del delito más grave","El criterio del primer juzgado que conoció el asunto"],ans:1,exp:"Para delitos conexos en menores rige el principio del domicilio del menor (forum domicilii), sin seguir los criterios de la LECRIM (que atendería al delito con pena mayor, etc.)."},
+{q:"¿Qué juzgado tiene competencia exclusiva para delitos de terrorismo cometidos por menores?",opts:["El Juez de Menores del domicilio del menor","El Juzgado Central de Menores de la Audiencia Nacional","El Juez de Menores del lugar de comisión","El Juez de Menores más próximo al lugar de detención"],ans:1,exp:"Los delitos de terrorismo (yihadismo, ETA, etc.) son competencia del Juzgado Central de Menores de la Audiencia Nacional (Madrid), lo que es duramente criticado por privar al menor de su 'juez natural' y dificultar la reinserción."},
+{q:"El tiempo máximo de detención de un menor es de:",opts:["12 horas, prorrogables otras 12","24 horas improrrogables","48 horas, con posibilidad de prórroga","72 horas en casos de terrorismo"],ans:1,exp:"El tiempo de detención será el estrictamente necesario para la averiguación de los hechos, nunca más de 24 horas. Tras ese plazo, el menor debe estar en libertad o a disposición de la Fiscalía de Menores."},
+{q:"Tras la detención, la Fiscalía de Menores dispone de un máximo de ___ horas desde la detención para resolver sobre la situación del menor:",opts:["24 horas","48 horas","72 horas","96 horas"],ans:1,exp:"El menor debe estar a disposición de la Fiscalía de Menores quien, en un máximo de 48 horas desde la detención, resuelve sobre la puesta en libertad, desistimiento del expediente o incoación del mismo."},
+{q:"La medida cautelar de internamiento tiene un plazo máximo inicial de:",opts:["3 meses, prorrogable 3 meses más","6 meses, prorrogable 3 meses más","6 meses, prorrogable otros 6 meses","12 meses improrrogables"],ans:1,exp:"El tiempo máximo de la medida cautelar de internamiento es de 6 meses (art. 28.3 LORRPM), prorrogable a instancias del MF, con audiencia del letrado del menor y auto motivado, por otros 3 meses como máximo."},
+{q:"Las medidas cautelares en el proceso de menores se acuerdan por el Juez siempre:",opts:["De oficio o a propuesta del equipo técnico","A petición de parte (Fiscal y/o Acusación Particular)","A instancia de los padres del menor","Por iniciativa de la entidad pública de protección"],ans:1,exp:"Las medidas cautelares se acuerdan por el Juez de Menores siempre a petición de parte (Fiscal y/o Acusación Particular), nunca de oficio. Se recogen en Pieza Separada de la instrucción."},
+{q:"El tiempo cumplido en medidas cautelares se:",opts:["Pierde si el menor es absuelto","Abona íntegramente al cumplimiento de las medidas impuestas en sentencia","Solo se abona si la medida cautelar era idéntica a la definitiva","Computa como atenuante pero no se descuenta de la medida"],ans:1,exp:"El tiempo de cumplimiento de las medidas cautelares se abona en su integridad para el cumplimiento de las medidas impuestas en sentencia en la misma causa o, en su defecto, en causas por hechos anteriores a la adopción de la cautelar."},
+{q:"Para acordar la medida cautelar de internamiento, entre los criterios específicos del art. 28 LORRPM está:",opts:["Que el delito tenga prevista pena superior a 2 años","Que exista peligro cierto de fuga y, especialmente, reincidencia anterior en hechos graves de la misma naturaleza","Que el menor no tenga domicilio conocido","Que la víctima lo haya solicitado expresamente"],ans:1,exp:"El art. 28.2 exige valorar la gravedad de los hechos, circunstancias personales y sociales del menor, existencia de peligro cierto de fuga, y especialmente si ha cometido con anterioridad otros hechos graves de la misma naturaleza."},
+{q:"El Principio de Oportunidad reglada del art. 19 LORRPM permite al Fiscal desistir de continuar el expediente si el hecho es:",opts:["Cualquier tipo de delito si el menor se arrepiente","Delito leve o delito menos grave sin violencia ni intimidación","Cualquier delito, con independencia de la violencia, si el menor repara el daño","Solo delitos leves (antiguas faltas)"],ans:1,exp:"El requisito 'sine qua non' del art. 19 es que el hecho sea delito leve O delito menos grave sin violencia ni intimidación. No es aplicable si hay violencia o intimidación en delitos menos graves."},
+{q:"¿Cuántas formas de terminar la instrucción establece la LORRPM?",opts:["Solo una: la apertura de la fase de Audiencia","Dos: normal (apertura de Audiencia) y anormal (sobreseimiento por mediación)","Tres: una normal y dos anormales (sobreseimiento)","Cuatro, incluyendo el archivo provisional"],ans:2,exp:"La LORRPM establece tres modos de terminar la instrucción: una forma normal (apertura de la fase de Audiencia) y dos formas anormales (sobreseimiento), que constituyen las medidas desjudicializadoras con mediación penal."},
+{q:"El contenido del acuerdo de mediación del art. 19 LORRPM puede incluir:",opts:["Solo conciliación (disculpa y aceptación por la víctima)","Conciliación, reparación del daño y/o actividad educativa propuesta por el equipo técnico","Cualquier acuerdo entre menor y víctima sin límites legales","Solo reparación económica del daño causado"],ans:1,exp:"El contenido del acuerdo puede ser: (1) conciliación (reconocimiento del daño, disculpa y aceptación de la víctima), (2) reparación del daño en beneficio de la víctima/comunidad, y (3) actividad educativa propuesta por el Equipo Técnico."},
+{q:"Si el menor no colabora en la mediación, el equipo técnico:",opts:["Propone el archivo sin más trámites","Lo pone en conocimiento del MF para que continúe el procedimiento","Solicita directamente al Juez el sobreseimiento","Propone sustituir la mediación por amonestación"],ans:1,exp:"Si el menor no colabora, se pone en conocimiento del MF para que continúe el procedimiento penal. Si es la víctima quien no colabora, cabe mediación sin víctima en favor de la comunidad."},
+{q:"El art. 27.4 LORRPM permite al Equipo Técnico proponer la no continuación del expediente por:",opts:["Cualquier motivo relacionado con el interés del menor","Haber expresado suficientemente el reproche o considerar inadecuada la intervención por el tiempo transcurrido","Falta de pruebas sobre la participación del menor","Acuerdo entre las partes antes de la instrucción"],ans:1,exp:"El art. 27.4 permite al Equipo Técnico proponer la no continuación si estima que el reproche ya ha sido expresado suficientemente o si considera inadecuada la intervención dado el tiempo transcurrido desde los hechos."},
+{q:"Las medidas cautelares en casos de exención de responsabilidad (art. 29 LORRPM) se aplican cuando:",opts:["El menor es extranjero y puede fugarse","El menor sufre enajenación mental u otras circunstancias del art. 20.1º, 2º y 3º CP","El menor ha cometido un delito especialmente grave","El menor es reincidente y presenta riesgo de reiteración"],ans:1,exp:"El art. 29 LORRPM se aplica cuando el menor se encuentra en situación de enajenación mental o circunstancias del art. 20.1º, 2º, 3º CP (trastornos mentales, consumo de tóxicos). El Fiscal solicita medidas de protección y custodia, especialmente el tratamiento ambulatorio."},
+{q:"La Circular de la FGE 1/2000 amplía el concepto de instrucción señalando que sirve también para:",opts:["Determinar la responsabilidad civil del menor","Obtener un criterio razonable de terminación anticipada y derivación a soluciones extrajudiciales","Fijar el importe de la indemnización a la víctima","Valorar la reincidencia a efectos de agravación"],ans:1,exp:"La Circular FGE 1/2000 señala que la instrucción sirve, además de para formular la acusación, para obtener un criterio razonable de terminación anticipada del proceso y derivación a soluciones extrajudiciales."},
+{q:"¿Cuál es la regla supletoria para casos en que no consta el lugar de comisión del delito de menores?",opts:["Siempre el domicilio del menor","Las reglas del art. 15 LECRIM (pruebas materiales, lugar de aprehensión, residencia del autor, noticia del delito)","El criterio del último juzgado que conoció de hechos del menor","El Juzgado Central de Menores de la AN"],ans:1,exp:"Supletoriamente, si no consta el lugar de comisión, se aplican las reglas del art. 15 LECRIM: 1º lugar de pruebas materiales, 2º lugar de aprehensión, 3º residencia del presunto autor, 4º donde se tuvo noticia del delito."},
+{q:"La declaración tomada al menor en dependencias policiales debe hacerse en presencia de:",opts:["Solo su abogado","Abogado y sus padres o guardadores","El equipo técnico y un representante del MF","Solo el funcionario instructor y el abogado de oficio"],ans:1,exp:"La declaración que se toma en dependencias policiales debe hacerse en presencia del abogado y de los padres o guardadores del menor, garantizando así la asistencia en un momento especialmente vulnerable."},
+{q:"En la práctica, los criterios más habituales para acordar medidas cautelares de internamiento son:",opts:["Solo la gravedad objetiva del delito","Indicios racionales de criminalidad y riesgo de reiteración delictiva","Falta de domicilio del menor y ausencia de fianza","Solo el peligro de fuga acreditado documentalmente"],ans:1,exp:"En la práctica, los criterios más habituales son los indicios racionales de criminalidad y el riesgo de reiteración delictiva. También se acuerda cuando el menor está cumpliendo medida no privativa de libertad y reincide, o cuando está en riesgo de exclusión social."},
+{q:"El Habeas Corpus para la detención de un menor corresponde al:",opts:["Juez de Menores del domicilio del menor","Juez de Instrucción del lugar donde se encuentra el menor privado de libertad o donde se produjo la detención","Juez de Guardia de la capital de provincia","Sala de lo Penal de la Audiencia Provincial"],ans:1,exp:"El Habeas Corpus se interpone ante el Juez de Instrucción del lugar donde se encuentre el menor privado de libertad; si no consta, donde se produjo la detención. Se busca la cercanía dada la distribución de Juzgados de Menores."},
+{q:"La mediación en la LORRPM puede ser realizada por:",opts:["Solo el equipo técnico que elabora el informe","El mismo equipo técnico, un equipo distinto o entidades privadas (según la CA)","Solo entidades privadas acreditadas por la CA","Exclusivamente el MF y el Juez de Menores conjuntamente"],ans:1,exp:"La mediación puede realizarla: (1) el mismo equipo técnico que elabora el informe, (2) un equipo técnico distinto (Cataluña), o (3) entidades privadas como ALME, Diagrama u otras entidades sin ánimo de lucro (Andalucía/Málaga)."},
+{q:"¿Qué artículo de la LECRIM permite la detención de menores sin domicilio conocido incluso por delitos leves?",opts:["Art. 487","Art. 495","Art. 520","Art. 772"],ans:1,exp:"El art. 495 LECRIM permite detener por simples faltas (delitos leves) cuando el presunto reo no tuviese domicilio conocido ni diese fianza bastante a juicio de la autoridad o agente que intente detenerle."},
+{q:"Si durante la instrucción queda acreditado que el menor sufre enajenación mental, el Fiscal puede:",opts:["Solo proponer el sobreseimiento del expediente","Solicitar medidas cautelares de protección, instar internamiento terapéutico o la incapacitación civil","Remitir directamente el caso a servicios sociales sin más actuaciones","Solo aplicar el principio de oportunidad del art. 19"],ans:1,exp:"El art. 29 faculta al Fiscal para solicitar medidas cautelares de protección y custodia, instar un internamiento terapéutico previsto en la ley del menor, o instar la incapacitación civil y la tutela correspondiente."},
+{q:"¿Cuál de las siguientes NO es una medida cautelar posible en el proceso de menores?",opts:["Libertad vigilada","Tratamiento ambulatorio","Prohibición de aproximarse a la víctima","Convivencia con otra persona, familia o grupo educativo"],ans:1,exp:"El tratamiento ambulatorio NO está previsto como medida cautelar. Las medidas cautelares del art. 28 son: internamiento, libertad vigilada, prohibición de aproximarse/comunicarse con la víctima, y convivencia con otra persona, familia o grupo educativo."},
+{q:"La competencia objetiva del Juez de Menores abarca también:",opts:["Solo el enjuiciamiento penal","El enjuiciamiento penal y la responsabilidad civil (pieza separada) y la ejecución de medidas","Solo la fase de instrucción y la ejecución","El enjuiciamiento y el control de la Administración penitenciaria"],ans:1,exp:"La competencia objetiva del Juez de Menores abarca el enjuiciamiento penal más la responsabilidad civil (pieza separada) por cada hecho imputado, y también la ejecución de las medidas (art. 117.3 CE)."},
+{q:"En la instrucción, la detención del menor debe practicarse:",opts:["Con las mismas garantías que para un adulto, sin especialidades","En la forma que menos perjudique al menor (art. 17 LORRPM)","Solo de día, para no alterar el ritmo escolar","Con presencia obligatoria del equipo técnico"],ans:1,exp:"El art. 17 LORRPM exige que la detención se practique en la forma que menos perjudique al menor. El funcionario debe informarle de forma inmediata, en lenguaje claro y comprensible, del hecho investigado, las razones de la detención y sus derechos."},
+{q:"El archivo del expediente por mediación debe resolverse mediante:",opts:["Providencia sin necesidad de motivación","Auto motivado del Juez de Menores, notificado a la víctima y la defensa","Decreto del MF sin intervención judicial","Resolución del equipo técnico comunicada a las partes"],ans:1,exp:"Una vez alcanzada la conciliación o archivadas las actuaciones, el Juez de Menores acuerda el archivo mediante auto motivado, que debe ser notificado a la víctima y a la defensa, siendo posible su recurso."},
+{q:"¿Qué norma actúa como derecho supletorio del procedimiento de menores?",opts:["La Ley de Enjuiciamiento Civil","La LECRIM, en particular el procedimiento abreviado","El Código Penal para adultos","La Ley de Protección Jurídica del Menor (LO 1/1996)"],ans:1,exp:"Conforme a la Disposición Final Primera de la LO 5/2000, las normas supletorias en el ámbito del procedimiento son la LECRIM, en particular lo dispuesto para los trámites del procedimiento abreviado."},
+{q:"La iniciativa para derivar un caso a mediación puede partir de:",opts:["Solo el Ministerio Fiscal","Solo el equipo técnico o la entidad privada de mediación","Cualquiera de los intervinientes en el proceso","Solo la víctima o el menor, nunca el Juez"],ans:2,exp:"La iniciativa para derivar un caso a mediación puede partir de cualquiera de los intervinientes en el proceso: MF, defensa, víctima, equipo técnico o entidad mediadora."}
+];
+const Q_T11 = [
+{q:"¿En qué plazo debe dictar sentencia el Juez de Menores según los arts. 38 y 39 LORRPM?",opts:["3 días hábiles","5 días","10 días","15 días"],ans:1,exp:"El Juez debe dictar sentencia en el plazo de 5 días, aunque el temario señala que este plazo se suele incumplir por el volumen de trabajo."},
+{q:"La suspensión condicional de la medida del art. 40 LORRPM tiene como requisito que la medida impuesta NO exceda de:",opts:["1 año","2 años","3 años","La duración del internamiento del art. 10"],ans:1,exp:"Dos requisitos copulativos: la medida impuesta no debe exceder de 2 años Y el plazo de suspensión concedida no debe exceder de 2 años."},
+{q:"La suspensión de ejecución del fallo puede acordarse en la misma sentencia si:",opts:["El Juez lo decide de oficio sin condición alguna","Las partes afirman no recurrirla","El equipo técnico lo recomienda expresamente","La víctima presta su consentimiento"],ans:1,exp:"La suspensión puede acordarse en la misma sentencia si las partes afirman no recurrirla, o en la fase de ejecución, o si lo acuerda el Juez de Menores motivadamente."},
+{q:"Para los delitos del art. 10.2 LORRPM (homicidio doloso, asesinato, agresiones sexuales, terrorismo), la suspensión solo puede acordarse:",opts:["En cualquier momento, con autorización del MF","A partir del cumplimiento de la mitad del tiempo de la medida de internamiento","Nunca, pues está expresamente prohibida para estos delitos","Al inicio de la ejecución si la evolución del menor es positiva"],ans:1,exp:"Para los delitos graves del art. 10.2, la suspensión solo podría acordarse a partir del cumplimiento de la mitad del tiempo de la medida de internamiento, como especialidad restrictiva."},
+{q:"El art. 13 LORRPM permite al Juez, de oficio o a instancia del MF o letrado:",opts:["Agravar la medida si el menor reincide durante su cumplimiento","Dejar sin efecto, reducir o sustituir la medida siempre que redunde en el interés del menor","Prorrogar la medida por otros 6 meses si no se han alcanzado los objetivos","Imponer una nueva medida acumulada a la ya en curso"],ans:1,exp:"El art. 13 LORRPM (Modificación de la medida) permite al Juez dejar sin efecto, reducir o sustituir la medida, siempre que redunde en el interés del menor y se exprese suficientemente el reproche merecido."},
+{q:"El recurso de reforma en el proceso de menores se interpone en el plazo de:",opts:["2 días hábiles","3 días hábiles","5 días hábiles","10 días hábiles"],ans:1,exp:"El recurso de reforma (contra providencias y autos del Juez de Menores) se interpone en el plazo de 3 días hábiles desde la notificación. Se resuelve a los 2 días."},
+{q:"El recurso de súplica se interpone contra:",opts:["Providencias y autos dictados por órganos colegiados (AP, Sala AN, Sala 2ª TS)","Sentencias del Juez de Menores","Autos del Juez de Menores en fase de instrucción","Cualquier resolución del MF"],ans:0,exp:"El recurso de súplica se interpone contra providencias y autos dictados por órganos colegiados (Audiencia Provincial, Sala de lo Penal de la AN y Sala 2ª del TS), ante el propio órgano que los dictó."},
+{q:"El plazo para formalizar el recurso de apelación contra sentencias en el proceso de menores es de:",opts:["3 días (plazo de caducidad)","5 días (en vez de los 10 del Procedimiento Abreviado)","10 días (igual que el Procedimiento Abreviado)","15 días desde la notificación escrita"],ans:1,exp:"El plazo para formalizar el recurso de apelación contra sentencias es de 5 días, frente a los 10 del Procedimiento Abreviado. El temario señala que podría ser plazo de caducidad."},
+{q:"¿Ante qué órgano se interpone el recurso de apelación contra sentencias del Juez de Menores?",opts:["La Sala de lo Civil del TS","La Audiencia Provincial (o Sala de lo Penal de la AN para el Juzgado Central)","El Tribunal Superior de Justicia de la CA","La Sala 2ª del TS directamente"],ans:1,exp:"El recurso de apelación contra sentencias del Juez de Menores se interpone ante la Audiencia Provincial, o ante la Sala de lo Penal de la AN si es el Juzgado Central de Menores."},
+{q:"El Recurso para la Unificación de Doctrina del art. 42 LORRPM se interpone ante:",opts:["La Audiencia Provincial competente","El Tribunal Superior de Justicia de la CA","El Tribunal Supremo, Sala 2ª","La Sala Especial del art. 61 LOPJ"],ans:2,exp:"El Recurso para la Unificación de Doctrina del art. 42 LORRPM se interpone ante el Tribunal Supremo, Sala 2ª (Sala de lo Penal)."},
+{q:"El Recurso para la Unificación de Doctrina tiene efectos:",opts:["Suspensivos: paraliza la ejecución de la sentencia impugnada","No suspensivos: la sentencia impugnada es firme y se sigue ejecutando","Suspensivos solo si el TS lo acuerda expresamente","Depende de si la resolución favorece o perjudica al menor"],ans:1,exp:"El Recurso para la Unificación de Doctrina no tiene efectos suspensivos: la sentencia impugnada es firme. Si se estima el recurso, se ajusta la situación creada por la sentencia recurrida, siempre que sea más favorable al menor."},
+{q:"¿Qué tipo de resolución dicta el Juez para resolver la modificación de medida del art. 13?",opts:["Providencia sin necesidad de motivación","Auto motivado","Sentencia complementaria","Decreto del LAJ"],ans:1,exp:"El Juez resuelve la modificación de medida mediante auto motivado (art. 13.2 LORRPM), contra el cual se pueden interponer los recursos previstos en la ley (reforma y apelación, según la Circular FGE 1/2007)."},
+{q:"Si el menor no cumple las condiciones de la suspensión del fallo, el Juez:",opts:["Impone una nueva medida más grave en sustitución","Alza la suspensión y ejecuta la medida suspendida en todos sus extremos","Aplica directamente el régimen de adultos si ya tiene 18 años","Solo puede amonestarle sin consecuencias ejecutivas"],ans:1,exp:"Si el menor no cumple las condiciones, se alza la suspensión y se ejecuta la medida que fue suspendida en todos sus extremos. Contra esta resolución cabe recurso."},
+{q:"Los recursos NO devolutivos son aquellos que se resuelven:",opts:["Por el órgano superior jerárquico","Por el mismo órgano que dicta la resolución","Por el TS en única instancia","Por la AP con intervención del MF"],ans:1,exp:"Los recursos no devolutivos (reforma y súplica) se resuelven por el mismo órgano que dicta la resolución. Los devolutivos se resuelven por el órgano superior jerárquico."},
+{q:"¿Cuál es la finalidad del Recurso para la Unificación de Doctrina?",opts:["Revisar los hechos probados cuando hay error en la apreciación de la prueba","Reforzar la garantía de unidad de doctrina y los principios de seguridad jurídica e igualdad ante la ley","Agilizar la ejecución de sentencias contradictorias","Permitir al MF recurrir sentencias absolutorias"],ans:1,exp:"La finalidad es reforzar la garantía de unidad de doctrina y, por tanto, los principios de seguridad jurídica y de igualdad ante la ley en la justicia penal de menores."},
+{q:"¿Contra qué tipo de autos del Juez de Menores cabe recurso de apelación directamente (sin necesidad de reforma previa)?",opts:["Todos los autos del Juez de Menores","Solo los autos sobre medidas cautelares de internamiento","Los autos directamente recurribles o en apelación potestativa","Los autos de sobreseimiento libre únicamente"],ans:2,exp:"Caben recursos devolutivos (apelación) contra autos definitivos, los que resuelven incidentes de modificación, los que acuerdan medidas cautelares, los recaídos sobre suspensión de ejecución y los de ejecución. También los directamente recurribles o en apelación potestativa (reforma opcional)."},
+{q:"La suspensión de la ejecución del fallo se hace de oficio por el Juez o a instancia de parte, y requiere escuchar a:",opts:["Solo al MF y al letrado del menor","Al MF, letrado, equipo técnico y entidad pública de protección o reforma","Solo al letrado del menor y a la víctima","Al equipo técnico exclusivamente"],ans:1,exp:"La suspensión se acuerda de oficio o a instancia de parte, oídas todas las partes, y además el equipo técnico y la entidad pública de protección o reforma, para garantizar una decisión informada."},
+{q:"La sentencia en el proceso de menores puede dictarse oralmente ('in voce'), pero:",opts:["Solo en casos de amonestación","Siempre se recogerá también por escrito","Solo si el menor y el MF lo consientan","Es un supuesto excepcional prohibido por la LOPJ"],ans:1,exp:"La sentencia puede dictarse oralmente ('in voce'), pero siempre se recogerá de forma escrita. También resuelve la acción civil si la hay, y debe ser notificada por escrito a la víctima/perjudicado."},
+{q:"¿Qué resolve el Recurso para la Unificación de Doctrina según el temario que NO resuelve?",opts:["Las discrepancias en la medida impuesta a menores en situaciones similares","Cuestiones como el 'ánimo de dañar' en un delito de homicidio u otras cuestiones jurídico-penales","Las diferencias en la duración de las medidas cautelares","La contradicción entre sentencias de distintas CCAA sobre la misma medida"],ans:1,exp:"El temario señala expresamente que el Recurso de Unificación de Doctrina NO resuelve cuestiones como el 'ánimo de dañar' (animus necandi) u otras cuestiones jurídico-penales, sino discrepancias en medidas impuestas a menores en situaciones idénticas o similares."},
+{q:"La condición obligatoria para que no se alce la suspensión del fallo es que:",opts:["El menor asista regularmente al centro educativo","El menor no vuelva a ser condenado en sentencia firme durante el tiempo de suspensión","El menor participe en todas las actividades del equipo técnico","El menor mantenga un domicilio fijo durante el período de suspensión"],ans:1,exp:"La condición fundamental es que el menor no vuelva a delinquir (no ser condenado en sentencia firme) durante el tiempo de la suspensión, tanto si ha alcanzado la mayoría de edad como si es sentencia de la jurisdicción de menores."},
+{q:"En materia de prueba, el recurso de apelación en el proceso de menores solo permite:",opts:["Practicar toda la prueba de nuevo en segunda instancia","Pedir la prueba propuesta y admitida en primera instancia pero no practicada","Aportar nuevas pruebas documentales no presentadas antes","Cualquier prueba si el órgano de apelación lo autoriza"],ans:1,exp:"En materia de prueba, solo cabe pedir la propuesta y admitida en primera instancia pero no practicada. No cabe revocar sentencia absolutoria por otra condenatoria por 'error en la apreciación de la prueba', pues el principio de inmediación está unido a la libre valoración."},
+{q:"El problema práctico de la suspensión del fallo cuando el menor ya es mayor de edad implica que:",opts:["La suspensión caduca automáticamente al cumplir 18 años","Técnicamente cabe alzar la suspensión y hacerle cumplir la medida aunque ya sea mayor","La jurisdicción de menores pierde competencia y pasa al juzgado de adultos","El menor queda exento automáticamente del cumplimiento"],ans:1,exp:"El problema es que si el menor comete nuevos hechos delictivos siendo ya mayor de edad, técnicamente cabe alzar la suspensión y hacerle cumplir la medida de menores, aunque resulta una situación compleja en la práctica."},
+{q:"¿Cuándo se acuerda la suspensión de la RC (responsabilidad civil) en la suspensión del fallo?",opts:["Siempre se suspende junto con la medida principal","Nunca: la RC no se suspende aunque sí la medida","Solo si la víctima lo consiente expresamente","Si el Juez lo estima conveniente para el interés del menor"],ans:1,exp:"El temario señala que la suspensión de la ejecución del fallo constituye un beneficio para el menor condenado, con la excepción de que cuando no se suspende la RC (responsabilidad civil), ésta sigue siendo exigible."},
+{q:"La sentencia en el proceso de menores debe valorar específicamente:",opts:["La gravedad del hecho en abstracto y la reincidencia","Pruebas practicadas, circunstancias y gravedad de los hechos, circunstancias del menor, medida elegida con motivación reforzada","La solvencia económica de los responsables civiles","La opinión de la víctima sobre la medida más adecuada"],ans:1,exp:"La sentencia debe valorar: las pruebas practicadas, los argumentos de todas las partes, las circunstancias y gravedad de los hechos, las circunstancias del menor, y la medida elegida con motivación reforzada que puede dejar al margen la proporcionalidad."},
+{q:"Las condiciones que puede añadir el Juez en la suspensión del fallo incluyen:",opts:["Solo la prohibición de delinquir","Libertad vigilada durante la suspensión y/o actividad socio-educativa recomendada","Internamiento parcial los fines de semana","La obligación de residir en domicilio determinado exclusivamente"],ans:1,exp:"Además de no reincidir, el Juez puede añadir: régimen de libertad vigilada durante la vigencia de la suspensión y/o actividad socio-educativa recomendada por el equipo técnico o la entidad pública."},
+{q:"La FGE recomienda a los Fiscales, para evitar consecuencias indeseadas de la suspensión del fallo, hacer uso del:",opts:["Principio de oportunidad del art. 18","Art. 13 LORRPM: modificación de la medida, para dejarla sin efecto, reducirla o sustituirla","Art. 40 aplicado de forma restrictiva","Recurso de apelación contra la sentencia de suspensión"],ans:1,exp:"La FGE recomienda extraer la aplicación al máximo del art. 13 LORRPM (modificación de la medida), solicitando al Juez dejar sin efecto, reducir o sustituir la medida en atención del interés superior del menor."},
+{q:"El recurso de reforma se resuelve en el plazo de:",opts:["24 horas","2 días","3 días","5 días"],ans:1,exp:"El recurso de reforma (tanto el interpuesto contra providencias como contra autos) se resuelve por el mismo órgano en el plazo de 2 días desde su interposición."},
+{q:"El Recurso de Unificación de Doctrina procede cuando sentencias dictadas en apelación:",opts:["Contengan errores de hecho en la valoración de la prueba","Sean contradictorias entre sí o con sentencias del TS respecto de hechos y valoraciones sustancialmente iguales","Impongan medidas desproporcionadas en relación con la gravedad del delito","Sean dictadas por distintas CCAA sobre el mismo menor"],ans:1,exp:"El recurso procede cuando sentencias de apelación son contradictorias entre sí, o con sentencias del TS, respecto de hechos y valoraciones de circunstancias del menor que, siendo sustancialmente iguales, hayan dado lugar a pronunciamientos distintos."},
+{q:"La notificación de la sentencia a la víctima/perjudicado:",opts:["Solo procede si se ha personado como acusación particular","Es obligatoria por escrito aunque no se haya personado en el expediente","Solo es necesaria si hay acción civil ejercitada","Corresponde al MF, no al secretario judicial"],ans:1,exp:"El secretario judicial (LAJ) notificará por escrito la sentencia que se dicte a las víctimas y perjudicados por la infracción penal, aunque no se hayan mostrado parte en el expediente."},
+{q:"La suspensión del fallo del art. 40 se diferencia de la del art. 80 CP en que:",opts:["La LORRPM exige mayor plazo de suspensión que el CP","El CP solo restringe la suspensión a penas privativas de libertad, mientras la LORRPM no establece tal limitación formalmente","La LORRPM exige el pago de la RC como requisito previo","En menores la suspensión es siempre obligatoria si se cumplen los requisitos"],ans:1,exp:"La diferencia principal es que el CP solo restringe la suspensión a la pena de privación de libertad. Aunque la LORRPM formalmente no establece limitación, en la práctica está pensada para medidas privativas de libertad (internamientos), pues no tendría sentido suspender una amonestación."}
+];
+const Q_T12 = [
+{q:"El art. 43 LORRPM establece que ninguna medida puede ejecutarse sin:",opts:["Informe favorable del equipo técnico","Sentencia firme dictada conforme al procedimiento regulado","Aprobación de la entidad pública de la CA","Consentimiento del menor o sus representantes legales"],ans:1,exp:"El art. 43 recoge el principio de legalidad en la ejecución: 'no podrá ejecutarse ninguna de las medidas establecidas en esta Ley sino en virtud de sentencia firme dictada de acuerdo con el procedimiento regulado en la misma'."},
+{q:"¿Qué norma reglamentaria desarrolla la LO 5/2000 en materia de ejecución?",opts:["RD 1774/2004, de 30 de julio","RD 515/2005","Circular FGE 1/2000","Real Decreto-Ley 3/2012"],ans:0,exp:"El RD 1774/2004, de 30 de julio, aprueba el Reglamento de la LO 5/2000 y es la principal norma reglamentaria de desarrollo en materia de ejecución de medidas de menores."},
+{q:"La competencia para el control jurisdiccional de la ejecución corresponde a:",opts:["El Juez de Vigilancia Penitenciaria, igual que en adultos","Los Jueces de Menores (no existe Juez de Vigilancia en menores)","La Audiencia Provincial de la CA donde se ejecuta la medida","El Ministerio Fiscal exclusivamente"],ans:1,exp:"A diferencia del sistema de adultos, en menores no existe Juez de Vigilancia. El control jurisdiccional de la ejecución corresponde a los Jueces de Menores. La actividad administrativa de ejecución material corresponde a las CCAA (art. 45 LORRPM)."},
+{q:"La regla general de competencia para controlar la ejecución es el Juzgado que dictó la sentencia. La excepción es:",opts:["Cuando el menor cumple la medida fuera de su CA de origen","Cuando hay varias sentencias de distintos jueces sobre el mismo menor: el que dictó la primera","Cuando el menor alcanza la mayoría de edad durante el cumplimiento","Cuando la medida supera los 2 años de duración"],ans:1,exp:"La excepción es cuando hay varias sentencias de distintos jueces sobre el mismo menor: en ese caso, el competente para hacer cumplir y controlar la ejecución es el Juez que dictó la PRIMERA sentencia, aunque la medida se ejecute fuera de su demarcación."},
+{q:"El plazo máximo para elaborar el PIEM (Programa Individualizado de Ejecución de Medidas) es de:",opts:["10 días desde la sentencia firme","20 días desde el inicio de la ejecución o desde la designación del técnico","30 días desde la recepción del expediente","5 días en medidas no privativas de libertad"],ans:1,exp:"El PIEM debe elaborarse en un plazo máximo de 20 días: desde que se empieza a ejecutar la medida privativa de libertad o LV, o desde la designación del técnico en las medidas no privativas de libertad."},
+{q:"A diferencia de las medidas privativas de libertad, el PIEM para medidas NO privativas de libertad se elabora:",opts:["Durante los primeros días de cumplimiento, mediante observación","Antes de iniciar el cumplimiento de la sanción","Simultáneamente al inicio de la ejecución","Solo si el Juez lo ordena expresamente"],ans:1,exp:"En las medidas no privativas de libertad el PIEM se elabora ANTES de iniciar el cumplimiento. En las privativas de libertad, se elabora una vez que el menor ya está cumpliéndola, pues es necesaria la observación previa para diseñar el plan."},
+{q:"El expediente personal del menor durante la ejecución tiene carácter:",opts:["Público, accesible a cualquier ciudadano con interés legítimo","Reservado, con acceso limitado a determinadas instituciones y personas","Semipúblico, accesible a las partes del proceso","Confidencial solo durante el cumplimiento, público al finalizar"],ans:1,exp:"El expediente personal del menor tiene carácter reservado. Solo pueden acceder: el Defensor del Pueblo/institución análoga de la CA, el Juez de Menores, el MF, personas autorizadas que participen en la ejecución, el menor, su letrado y el representante legal."},
+{q:"La obligación de guardar reserva sobre los datos de los menores en la ejecución:",opts:["Cesa automáticamente al terminar el cumplimiento de la medida","Se mantiene indefinidamente, incluso después de finalizada la medida","Solo obliga al equipo técnico, no a las entidades privadas","Se limita a los datos del expediente judicial, no a los de ejecución"],ans:1,exp:"El art. 12 del Reglamento establece el deber de todos los que intervengan en la ejecución de guardar reserva (secreto profesional) sobre los datos de los menores. Esta obligación se mantiene una vez finalizada la medida."},
+{q:"El plazo para designar el técnico responsable de una medida ambulatoria (no privativa de libertad) es de:",opts:["24 horas","5 días","10 días","20 días"],ans:1,exp:"El plazo para designar el técnico responsable de las medidas no privativas de libertad es de 5 días desde la recepción del asunto por la entidad pública."},
+{q:"¿En qué supuestos el PIEM NO es necesario en la etapa preliminar?",opts:["Solo en la amonestación","En amonestación, inhabilitación absoluta, privación del derecho de conducir, prohibición de aproximarse a la víctima","En todas las medidas privativas de libertad","En ningún caso: siempre es obligatorio"],ans:1,exp:"No hace falta etapa preliminar (ni PIEM) en: amonestación, inhabilitación absoluta, privación del derecho de conducir o de las licencias de caza/armas, y prohibición de aproximarse o comunicarse con la víctima."},
+{q:"El PIEM debe ser aprobado por el Juez de Menores. Si lo rechaza en todo o en parte:",opts:["La entidad pública puede ejecutar igualmente su propuesta inicial","Se debe presentar uno nuevo o la modificación correspondiente","El MF decide en última instancia","La medida queda en suspenso hasta nueva resolución judicial"],ans:1,exp:"Si el Juez rechaza el PIEM en todo o en parte, la entidad pública debe presentarle uno nuevo o la modificación que se hubiera llevado a cabo. Si el menor no acude a las entrevistas previas, debe comunicarse al Juez y al Fiscal."},
+{q:"Como norma general, las medidas comienzan a ejecutarse una vez aprobado el PIEM. Las excepciones son:",opts:["Solo los internamientos en régimen cerrado","El internamiento y la libertad vigilada (tanto si son cautelares ya en curso como si hay que ingresar para cumplirlas)","Todas las medidas privativas de libertad sin excepción","Solo cuando el menor está en situación de riesgo de fuga"],ans:1,exp:"Las excepciones son el internamiento y la libertad vigilada, que se empiezan a cumplir ANTES de ser aprobado el PIEM. En los internamientos, porque es necesaria la observación previa para diseñar el plan de trabajo."},
+{q:"La liquidación de la medida (cómputo de inicio y fin) la realiza:",opts:["El Juez de Menores en la sentencia","El secretario judicial (LAJ), teniendo en cuenta el tiempo en medidas cautelares","La entidad pública de reforma al inicio de la ejecución","El MF tras recibir el expediente de ejecución"],ans:1,exp:"La liquidación la hace el secretario judicial (actual LAJ). Se tiene en cuenta el tiempo cumplido en medidas cautelares, que se descuenta del total a cumplir."},
+{q:"El principio del art. 6.f del Reglamento establece la prioridad de actuaciones:",opts:["En centros especializados de internamiento","En el propio entorno familiar y social del menor, utilizando preferentemente recursos normalizados del ámbito comunitario","En los centros más próximos al domicilio de la víctima","En las instalaciones de la entidad pública competente"],ans:1,exp:"El art. 6.f del Reglamento establece la prioridad de las actuaciones en el propio entorno familiar y social del menor, siempre que no sea perjudicial para su interés, utilizando preferentemente los recursos normalizados del ámbito comunitario."},
+{q:"Los informes ordinarios de seguimiento tienen una periodicidad mínima de 3 meses, con excepciones. ¿Cada cuánto se emiten los informes de PBC?",opts:["Cada mes","Cada 25 horas de prestación","Cada 50 horas de prestación","Cada fin de semana"],ans:1,exp:"Los informes ordinarios tienen periodicidad mínima de 3 meses como regla general. Las excepciones son: Permanencia de Fin de Semana (cada 4 fines de semana) y PBC (cada 25 horas de prestación)."},
+{q:"Los informes extraordinarios de seguimiento se elaboran:",opts:["Solo a instancia del Juez de Menores","De oficio cuando la entidad lo juzgue conveniente, o a instancia del Juez o del MF","Solo cuando el menor incumple la medida","Exclusivamente cuando se solicita la modificación de la medida"],ans:1,exp:"Los informes extraordinarios se elaboran: de oficio cuando la entidad pública lo juzgue conveniente, y a instancia del Juez de Menores o del MF. El temario señala que nada impediría también hacerlo a instancia del letrado del menor."},
+{q:"Cuando la entidad pública estima pertinente la modificación de la medida, ¿a quién dirige su propuesta?",opts:["Directamente al Juez de Menores","Al Ministerio Fiscal (art. 49.2 LORRPM)","Al equipo técnico para que emita informe previo","Al letrado del menor para que la solicite"],ans:1,exp:"El art. 49.2 LORRPM indica que cuando la entidad pública estime pertinente la modificación, debe dirigir su propuesta al MF. El temario critica que no pueda dirigirla directamente al Juez, aunque la modificación puede acordarse de oficio por el Juez o a instancia del Fiscal o el letrado."},
+{q:"El traslado del menor a un centro de otra CA distinta es posible en casos como:",opts:["Siempre que el centro sea de mayor calidad educativa","Cuando el menor o representantes tienen domicilio en esa CA, conviene alejarle de su entorno o hay falta de plazas","Solo cuando el Juez lo ordena expresamente por razones de seguridad","Nunca: el principio de resocialización lo prohíbe absolutamente"],ans:1,exp:"El art. 35 del Reglamento permite el traslado a otra CA cuando: el menor o representantes tienen domicilio allí, conviene alejarle de su entorno familiar/social, o hay traslado temporal por falta de plazas adecuadas. El TS ha admitido estas excepciones."},
+{q:"La modificación de la medida acordada por el Juez se realiza mediante:",opts:["Providencia simple","Auto motivado, susceptible de recurso de reforma y apelación","Sentencia complementaria","Decreto del LAJ comunicado a las partes"],ans:1,exp:"Conforme al art. 51.4 LORRPM y la Circular FGE 1/2007, la modificación la decide el Juez por AUTO MOTIVADO, susceptible de recurso de reforma y apelación."},
+{q:"¿Qué establece el art. 45 LORRPM sobre la responsabilidad en la ejecución de medidas?",opts:["Es compartida entre el Estado y las CCAA al 50%","La responsabilidad íntegra es de las CCAA (y Ceuta y Melilla)","Corresponde al Juzgado de Menores que dictó la sentencia","La asume la entidad privada contratada si la hubiere"],ans:1,exp:"El art. 45 LORRPM atribuye la responsabilidad íntegra a las CCAA (y Ceuta y Melilla). Si algo falla en la ejecución, la responsabilidad es exclusiva de la CA, incluso cuando se hayan firmado convenios con entidades privadas (art. 45.3)."},
+{q:"El PIEM debe incluir entre sus contenidos alusión a:",opts:["Las condenas anteriores del menor por delitos de adultos","Los factores de riesgo de reincidencia o de protección frente a esta situación","El historial delictivo de los progenitores del menor","La valoración jurídica de los hechos por el equipo técnico"],ans:1,exp:"El PIEM debe incluir expresamente alusión a los factores de riesgo de reincidencia o de protección del menor, lo que tiene enorme trascendencia porque puede llevar a proponer la modificación de la medida si la situación ha cambiado."},
+{q:"Al finalizar la ejecución de la medida, el Juez dicta:",opts:["Sentencia de archivo","Auto dando por terminada la ejecución y ordenando el archivo de las actuaciones","Providencia de cierre comunicada a las partes","Decreto del LAJ comunicado a la entidad pública"],ans:1,exp:"Al comprobar el cumplimiento de la medida, el Juez dicta Auto dando por terminada la ejecución y ordena el archivo de las actuaciones, salvo que el menor tenga otras medidas pendientes de cumplir."},
+{q:"Si al terminar un internamiento el menor NO ha alcanzado la mayoría de edad y sus representantes NO pueden hacerse cargo de él:",opts:["Ingresa automáticamente en un centro de acogida estatal","Debe ponerse en conocimiento de las entidades de protección para que se hagan cargo","El Juez prorroga el internamiento hasta que la familia esté disponible","El MF solicita la tutela administrativa de urgencia al Juez Civil"],ans:1,exp:"Si el menor no ha alcanzado la mayoría de edad y sus representantes no pueden hacerse cargo, debe ponerse en conocimiento de las entidades de protección para que actúen en consecuencia, garantizando así la protección del menor."},
+{q:"El principio de legalidad en la ejecución tiene dos vertientes según el art. 43 LORRPM:",opts:["Vertiente jurisdiccional (sentencia firme) y vertiente de ejecución (forma prescrita en la ley y reglamentos)","Vertiente penal y vertiente civil","Vertiente estatal y vertiente autonómica","Vertiente judicial y vertiente administrativa"],ans:0,exp:"El art. 43 recoge una doble garantía: la garantía jurisdiccional (solo puede ejecutarse en virtud de sentencia firme) y la garantía de ejecución (solo puede ejecutarse en la forma prescrita en la Ley y los reglamentos que la desarrollen)."},
+{q:"¿Cuál es uno de los principales problemas que el temario señala respecto al RD 1774/2004?",opts:["Es inconstitucional por invadir competencias autonómicas","No fue suficiente para cubrir las lagunas de la LO 5/2000, lo que ha llevado a las CCAA a dictar normas propias","Regula en exceso los centros de internamiento, dejando poco margen a las CCAA","Fue declarado nulo parcialmente por el TC"],ans:1,exp:"Desde un principio las CCAA detectaron que el RD 1774/2004 no era suficiente. De ahí que las CCAA estén procediendo a dictar normas propias para abordar lagunas de la normativa estatal, sin una tendencia uniforme entre ellas."},
+{q:"La incidencia de 'fuga del centro' en un internamiento obliga a la entidad pública a emitir:",opts:["Un informe ordinario en el próximo periodo","Un informe extraordinario de oficio de forma inmediata","Una comunicación verbal al Juez y al MF","Solo queda registrada en el expediente sin comunicación inmediata"],ans:1,exp:"El art. 14 del Reglamento establece la obligación de emitir de oficio un informe extraordinario cuando se produce la fuga del centro, el no retorno en la fecha/hora indicadas o la no presentación en el centro."},
+{q:"¿Qué 3 cometidos tiene el Juez de Menores durante la fase de ejecución?",opts:["Acusar, juzgar y ejecutar","Salvaguardar derechos del menor, controlar desviaciones/abusos en la ejecución, tener conocimiento permanente de la evolución del menor","Elaborar el PIEM, supervisar la entidad pública y resolver recursos","Designar el centro, aprobar el programa y certificar el cumplimiento"],ans:1,exp:"El Juez de Menores tiene 3 cometidos en ejecución: (1) salvaguardar los derechos y garantías del menor, (2) controlar para erradicar desviaciones o abusos en la ejecución, y (3) tener conocimiento permanente de la evolución del menor y adoptar decisiones pertinentes."},
+{q:"¿Cuándo NO es necesaria la vista (comparecencia) para resolver incidencias en la ejecución?",opts:["Nunca: siempre es obligatoria en todos los incidentes","Para incidencias como adoptar decisiones de ejecución, conocer la evolución del menor, realizar visitas o hacer propuestas (apartados a, d, g, h del art. 44.2)","Solo cuando el menor está en internamiento cerrado","En todos los supuestos de informes extraordinarios"],ans:1,exp:"La vista NO es necesaria para algunos incidentes del art. 44.2: a) adoptar decisiones para ejecutar la medida, d) conocer la evolución del menor, g) realizar visitas y entrevistas, h) realizar propuestas y recomendaciones. Sí es necesaria para resolver propuestas de revisión, aprobar el PIEM y resolver recursos."},
+{q:"El expediente de ejecución, aunque lo abran por separado la entidad pública y la Fiscalía, debe ser:",opts:["Doble: uno para cada institución, sin posibilidad de fusión","Único aunque se ejecuten sucesivamente varias medidas (arts. 48.1 y 12.1 Reglamento)","Duplicado y remitido al Juez de Menores para su custodia","Independiente para cada medida impuesta al mismo menor"],ans:1,exp:"Los arts. 48.1 LORRPM y 12.1 del Reglamento establecen que el expediente personal del menor debe ser único aunque se ejecuten sucesivamente varias medidas. Tanto la entidad pública como la Fiscalía deben llevarlo, aunque la Ley solo lo exige implícitamente para la Fiscalía (Circular FGE 1/2000)."}
+];
+
+const QUESTION_BANKS = {
+  'r_seed_t1':  {qs: Q_T1,  color:'#4a9eff', title:'T1 — Estructura de la Delincuencia'},
+  'r_seed_t2':  {qs: Q_T2,  color:'#a78bfa', title:'T2 — Cifra Negra'},
+  'r_seed_t7':  {qs: Q_T7,  color:'#c8a96e', title:'T7 — Medidas Previstas'},
+  'r_seed_t8':  {qs: Q_T8,  color:'#f59e0b', title:'T8 — Proceso Penal'},
+  'r_seed_t9':  {qs: Q_T9,  color:'#34d399', title:'T9 — Fases Procedimiento'},
+  'r_seed_t11': {qs: Q_T11, color:'#e879f9', title:'T11 — Sentencia y Recursos'},
+  'r_seed_t12': {qs: Q_T12, color:'#fb923c', title:'T12 — Ejecución de Medidas'},
+};
+
+// ═══════════ TEMAS ═══════════
+const TEMAS = [
+  {id:1,name:"Estructura de la Delincuencia"},
+  {id:2,name:"Estudios sobre Cifra Negra"},
+  {id:3,name:"Responsabilidad Penal del Menor"},
+  {id:4,name:"El Proceso Penal de Menores"},
+  {id:5,name:"Las Partes Procesales"},
+  {id:6,name:"Instrucción y Enjuiciamiento"},
+  {id:7,name:"Sistema de Medidas Previstas"},
+  {id:8,name:"Proceso Penal de Menores"},
+  {id:9,name:"Fases del Procedimiento Penal"},
+  {id:10,name:"Menores y Violencia de Género"},
+  {id:11,name:"Sentencia y Recursos"},
+  {id:12,name:"Ejecución de Medidas"},
+];
+
+// ═══════════ STORAGE ═══════════
+const STORAGE_KEY = 'dpm_hub_v4';
+
+function loadDB(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return initDB();
+    return JSON.parse(raw);
+  }catch{return initDB();}
+}
+function initDB(){
+  const db={resources:[],meta:{created:new Date().toISOString(),version:4}};
+  const now=new Date().toISOString();
+  const seeds=[
+    {id:'r_seed_t1', tema:1, type:'test',title:'Test 1 — Estructura de la Delincuencia (30 p.)',notes:'Fuentes oficiales (MIR, FGE, INE, CGPJ), cifra negra, estadísticas y tendencias.'},
+    {id:'r_seed_t2', tema:2, type:'test',title:'Test 1 — Estudios sobre Cifra Negra (30 p.)',notes:'Autoinformes ISRD, estudios España y Alemania, Moffitt, reincidencia, factores de riesgo.'},
+    {id:'r_seed_t7', tema:7, type:'test',title:'Test 1 — Sistema de Medidas Previstas (30 p.)',notes:'Medidas privativas y no privativas, internamiento, arts. 9 y 10 LORRPM.'},
+    {id:'r_seed_t8', tema:8, type:'test',title:'Test 1 — Proceso Penal de Menores (30 p.)',notes:'Principios inspiradores, actores, garantías procesales, LO 8/2006.'},
+    {id:'r_seed_t9', tema:9, type:'test',title:'Test 1 — Fases del Procedimiento Penal (30 p.)',notes:'Competencia, instrucción, detención, medidas cautelares, mediación, art. 19 LORRPM.'},
+    {id:'r_seed_t11',tema:11,type:'test',title:'Test 1 — Sentencia y Recursos (30 p.)',notes:'Sentencia, suspensión del fallo (art. 40), modificación (art. 13), recursos.'},
+    {id:'r_seed_t12',tema:12,type:'test',title:'Test 1 — Ejecución de Medidas (30 p.)',notes:'Marco normativo, PIEM, competencia judicial y administrativa, informes de seguimiento.'},
+  ];
+  seeds.forEach(s=>db.resources.push({...s,correct:null,total:30,created:now}));
+  saveDB(db);
+  return db;
+}
+function saveDB(db){localStorage.setItem(STORAGE_KEY,JSON.stringify(db));}
+
+let DB=loadDB();
+let currentTema='overview';
+let pendingTema=null;
+
+// ═══════════ STATS ═══════════
+function computeStats(){
+  const r=DB.resources;
+  document.getElementById('st-tests').textContent=r.filter(x=>x.type==='test').length;
+  document.getElementById('st-resumenes').textContent=r.filter(x=>x.type==='resumen').length;
+  document.getElementById('st-esquemas').textContent=r.filter(x=>x.type==='esquema').length;
+  document.getElementById('st-temas').textContent=new Set(r.map(x=>x.tema)).size;
+}
+
+// ═══════════ SIDEBAR ═══════════
+function buildSidebar(){
+  document.getElementById('sidebarTemas').innerHTML=TEMAS.map(t=>{
+    const c=DB.resources.filter(r=>r.tema===t.id).length;
+    return `<div class="sidebar-item" data-tema="${t.id}" onclick="showTema(${t.id},this)">
+      <span class="tema-num">T${String(t.id).padStart(2,'0')}</span>
+      <span>${t.name}</span>
+      <span class="badge-count ${c===0?'zero':''}">${c}</span>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════ ROUTER ═══════════
+function showTema(id,el){
+  currentTema=id;
+  document.querySelectorAll('.sidebar-item').forEach(i=>i.classList.remove('active'));
+  if(el) el.classList.add('active');
+  if(id==='overview') renderOverview();
+  else renderTema(id);
+}
+
+// ═══════════ OVERVIEW ═══════════
+function renderOverview(){
+  const maxRes=Math.max(...TEMAS.map(t=>DB.resources.filter(r=>r.tema===t.id).length),1);
+  const totalT=DB.resources.filter(r=>r.type==='test').length;
+  const totalR=DB.resources.filter(r=>r.type==='resumen').length;
+  const totalE=DB.resources.filter(r=>r.type==='esquema').length;
+  document.getElementById('mainContent').innerHTML=`
+    <div class="topic-header">
+      <div><div class="topic-num">Visión global</div><div class="topic-title">Resumen de la asignatura</div></div>
+    </div>
+    <div class="section-label">Progreso por tipo de recurso</div>
+    <div class="progress-section">
+      <div class="ps-title">Material acumulado · 12 temas</div>
+      <div class="ps-row"><span class="ps-label">📝 Tests</span><div class="ps-track"><div class="ps-fill" style="width:${Math.min(totalT/12*100,100)}%;background:var(--accent)"></div></div><span class="ps-count">${totalT} / 12+</span></div>
+      <div class="ps-row"><span class="ps-label">📖 Resúmenes</span><div class="ps-track"><div class="ps-fill" style="width:${Math.min(totalR/12*100,100)}%;background:var(--accent2)"></div></div><span class="ps-count">${totalR} / 12</span></div>
+      <div class="ps-row"><span class="ps-label">🗂 Esquemas</span><div class="ps-track"><div class="ps-fill" style="width:${Math.min(totalE/12*100,100)}%;background:var(--green)"></div></div><span class="ps-count">${totalE} / 12</span></div>
+    </div>
+    <div class="section-label">Recursos por tema</div>
+    <div class="overview-grid">
+      ${TEMAS.map(t=>{
+        const tRes=DB.resources.filter(r=>r.tema===t.id);
+        const nT=tRes.filter(r=>r.type==='test').length;
+        const nR=tRes.filter(r=>r.type==='resumen').length;
+        const nE=tRes.filter(r=>r.type==='esquema').length;
+        return `<div class="ov-card" onclick="showTema(${t.id},document.querySelector('[data-tema=\\'${t.id}\\']'))">
+          <div class="ov-card-num">Tema ${t.id}</div>
+          <div class="ov-card-name">${t.name}</div>
+          <div class="ov-card-bars">
+            <div class="ov-bar-row"><span class="ov-bar-lbl">T</span><div class="ov-bar-track"><div class="ov-bar-fill t" style="width:${nT?Math.max(nT/maxRes*100,15):0}%"></div></div><span class="ov-bar-num">${nT}</span></div>
+            <div class="ov-bar-row"><span class="ov-bar-lbl">R</span><div class="ov-bar-track"><div class="ov-bar-fill r" style="width:${nR?Math.max(nR/maxRes*100,15):0}%"></div></div><span class="ov-bar-num">${nR}</span></div>
+            <div class="ov-bar-row"><span class="ov-bar-lbl">E</span><div class="ov-bar-track"><div class="ov-bar-fill e" style="width:${nE?Math.max(nE/maxRes*100,15):0}%"></div></div><span class="ov-bar-num">${nE}</span></div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="section-label" style="margin-top:1rem">Recursos recientes</div>
+    <div class="cards-grid">${renderCards(DB.resources.slice().sort((a,b)=>new Date(b.created)-new Date(a.created)).slice(0,12))}</div>
+  `;
+}
+
+// ═══════════ TEMA DETAIL ═══════════
+function renderTema(id){
+  const tema=TEMAS.find(t=>t.id===id);
+  const tests=DB.resources.filter(r=>r.tema===id&&r.type==='test');
+  const resumenes=DB.resources.filter(r=>r.tema===id&&r.type==='resumen');
+  const esquemas=DB.resources.filter(r=>r.tema===id&&r.type==='esquema');
+  document.getElementById('mainContent').innerHTML=`
+    <div class="topic-header">
+      <div>
+        <div class="topic-num">Tema ${tema.id} · ${DB.resources.filter(r=>r.tema===id).length} recursos</div>
+        <div class="topic-title">${tema.name}</div>
+      </div>
+      <div class="topic-actions">
+        <button class="btn-add" onclick="openModal(${id},'test')">+ Test</button>
+        <button class="btn-add" onclick="openModal(${id},'resumen')">+ Resumen</button>
+        <button class="btn-add" onclick="openModal(${id},'esquema')">+ Esquema</button>
+      </div>
+    </div>
+    <div class="section-label">📝 Tests (${tests.length})</div>
+    <div class="cards-grid">${renderCards(tests,id)}</div>
+    <div class="section-label">📖 Resúmenes (${resumenes.length})</div>
+    <div class="cards-grid">${renderCards(resumenes,id)}</div>
+    <div class="section-label">🗂 Esquemas (${esquemas.length})</div>
+    <div class="cards-grid">${renderCards(esquemas,id)}</div>
+  `;
+}
+
+function renderCards(items,temaId){
+  if(!items.length) return `<div class="empty-state"><div class="es-icon">📂</div><p>Sin recursos todavía.</p></div>`;
+  const typeLabels={test:'📝 Test',resumen:'📖 Resumen',esquema:'🗂 Esquema'};
+  return items.map(r=>{
+    const date=new Date(r.created).toLocaleDateString('es-ES',{day:'2-digit',month:'short',year:'numeric'});
+    let scoreHTML='';
+    if(r.type==='test'&&r.correct!==null&&r.total){
+      const pct=Math.round(r.correct/r.total*100);
+      const cls=pct>=70?'pass':pct>=50?'mid':'fail';
+      scoreHTML=`<span class="rc-score ${cls}">${r.correct}/${r.total} · ${pct}%</span>`;
+    }
+    const hasBank=!!QUESTION_BANKS[r.id];
+    const clickAction=hasBank?`launchQuiz('${r.id}')`:`showToast('Sin test integrado para este recurso')`;
+    const temaInfo=temaId?'':` <span>Tema ${r.tema}</span>`;
+    return `<div class="resource-card ${r.type}" onclick="${clickAction}">
+      <button class="rc-del" title="Eliminar" onclick="event.stopPropagation();deleteResource('${r.id}')">✕</button>
+      <div class="rc-type ${r.type}">${typeLabels[r.type]}${hasBank?' · ▶ Jugar':''}</div>
+      <div class="rc-title">${r.title}</div>
+      <div class="rc-meta">${temaInfo}<span>${date}</span>${r.notes?`<span style="color:var(--ink2);margin-top:.2rem">${r.notes.slice(0,80)}${r.notes.length>80?'…':''}</span>`:''}</div>
+      ${scoreHTML}
+    </div>`;
+  }).join('');
+}
+
+// ═══════════ QUIZ ENGINE ═══════════
+let quizState = null;
+
+function launchQuiz(resourceId){
+  const bank = QUESTION_BANKS[resourceId];
+  if(!bank) return;
+  const resource = DB.resources.find(r=>r.id===resourceId);
+
+  quizState = {
+    resourceId,
+    questions: bank.qs,
+    color: bank.color,
+    answered: new Array(bank.qs.length).fill(null),
+    current: 0,
+    startTime: Date.now(),
+    timerInterval: null,
+    title: bank.title,
+  };
+
+  document.getElementById('quizOverlayTitle').textContent = bank.title;
+  document.getElementById('quizProgress').style.background = `linear-gradient(90deg,${bank.color},${bank.color}88)`;
+  document.getElementById('quizProgress').style.width = '0%';
+  document.getElementById('quizBody').innerHTML = '';
+  document.getElementById('timerChip').style.display = 'block';
+  document.getElementById('timerChip').textContent = '00:00';
+
+  buildQuizCards();
+
+  document.getElementById('quizOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  quizState.timerInterval = setInterval(()=>{
+    const e=Math.floor((Date.now()-quizState.startTime)/1e3);
+    const m=String(Math.floor(e/60)).padStart(2,'0');
+    const s=String(e%60).padStart(2,'0');
+    document.getElementById('timerChip').textContent=`${m}:${s}`;
+  },1000);
+}
+
+function buildQuizCards(){
+  const body = document.getElementById('quizBody');
+  const {questions, color} = quizState;
+  questions.forEach((q,qi)=>{
+    const card=document.createElement('div');
+    card.className='q-card'+(qi===0?' active':'');
+    card.id=`qc-${qi}`;
+    card.innerHTML=`
+      ${qi>0?'<div class="q-divider"></div>':''}
+      <div class="q-header">
+        <span class="q-num" style="color:${color}">${String(qi+1).padStart(2,'0')} / ${questions.length}</span>
+        <span class="q-text">${q.q}</span>
+      </div>
+      <div class="q-opts" id="qopts-${qi}">
+        ${q.opts.map((o,oi)=>`<button class="q-opt" data-qi="${qi}" data-oi="${oi}">
+          <span class="q-opt-lbl" style="color:${color}">${String.fromCharCode(65+oi)}.</span>
+          <span>${o}</span>
+        </button>`).join('')}
+      </div>
+      <div class="q-feedback" id="qfb-${qi}"></div>
+      <div class="q-nav">
+        <button class="btn-qnext" id="qnext-${qi}" disabled style="background:${color}" onclick="quizNext(${qi})">
+          ${qi===questions.length-1?'Ver resultados →':'Siguiente →'}
+        </button>
+      </div>`;
+    body.appendChild(card);
+  });
+
+  body.addEventListener('click', e=>{
+    const btn=e.target.closest('.q-opt');
+    if(!btn) return;
+    const qi=+btn.dataset.qi, oi=+btn.dataset.oi;
+    if(quizState.answered[qi]!==null) return;
+    quizSelectAnswer(qi,oi);
+  });
+}
+
+function quizSelectAnswer(qi,oi){
+  quizState.answered[qi]=oi;
+  const q=quizState.questions[qi];
+  document.getElementById(`qopts-${qi}`).querySelectorAll('.q-opt').forEach((b,i)=>{
+    b.disabled=true;
+    if(i===q.ans) b.classList.add('correct');
+    else if(i===oi) b.classList.add('wrong');
+  });
+  const ok=oi===q.ans;
+  const fbEl=document.getElementById(`qfb-${qi}`);
+  fbEl.className=`q-feedback show ${ok?'ok':'bad'}`;
+  fbEl.innerHTML=`<strong>${ok?'✓ Correcto.':'✗ Incorrecto.'}</strong> ${q.exp}`;
+  document.getElementById(`qnext-${qi}`).disabled=false;
+  // update progress
+  const done=quizState.answered.filter(a=>a!==null).length;
+  document.getElementById('quizProgress').style.width=`${done/quizState.questions.length*100}%`;
+}
+
+function quizNext(qi){
+  const curr=document.getElementById(`qc-${qi}`);
+  const next=document.getElementById(`qc-${qi+1}`);
+  if(next){
+    curr.classList.remove('active');
+    setTimeout(()=>{ curr.style.display='none'; next.classList.add('active'); },30);
+    quizState.current=qi+1;
+  } else {
+    showQuizResults();
+  }
+}
+
+function showQuizResults(){
+  clearInterval(quizState.timerInterval);
+  document.getElementById('timerChip').style.display='none';
+  document.getElementById('quizProgress').style.width='100%';
+
+  const elapsed=Math.floor((Date.now()-quizState.startTime)/1e3);
+  const m=Math.floor(elapsed/60), s=elapsed%60;
+  const {questions, answered, color, resourceId} = quizState;
+  const correct=answered.filter((a,i)=>a===questions[i].ans).length;
+  const wrong=questions.length-correct;
+  const pct=Math.round(correct/questions.length*100);
+
+  let grade,gc;
+  if(pct>=90){grade='Sobresaliente';gc='#3ecf8e';}
+  else if(pct>=70){grade='Notable';gc=color;}
+  else if(pct>=50){grade='Aprobado';gc='#7c6fff';}
+  else{grade='Suspenso';gc='#f25c69';}
+
+  // Save score to DB
+  const res=DB.resources.find(r=>r.id===resourceId);
+  if(res){ res.correct=correct; res.total=questions.length; saveDB(DB); refreshAll(); }
+
+  const wrongItems=questions.map((q,i)=>({q,i,ua:answered[i]})).filter(({q,i})=>answered[i]!==q.ans);
+  const circ=2*Math.PI*54, offset=circ-(pct/100)*circ;
+
+  document.getElementById('quizBody').innerHTML=`
+    <div class="results-wrap">
+      <div style="text-align:center">
+        <div style="font-family:'DM Serif Display',serif;font-size:1.8rem;color:#e8e4dc;margin-bottom:.5rem">Resultados</div>
+      </div>
+      <div class="score-ring-wrap">
+        <div class="score-ring">
+          <svg width="130" height="130" viewBox="0 0 130 130">
+            <circle class="ring-bg" cx="65" cy="65" r="54"/>
+            <circle class="ring-val" id="ringAnim" cx="65" cy="65" r="54"
+              stroke-dasharray="${circ}" stroke-dashoffset="${circ}" style="stroke:${gc}"/>
+          </svg>
+          <div class="score-text">
+            <div class="score-big" style="color:${gc}">${pct}%</div>
+            <div class="score-sub">${correct} / ${questions.length}</div>
+          </div>
+        </div>
+        <span class="grade-lbl" style="border-color:${gc};color:${gc}">${grade}</span>
+      </div>
+      <div class="r-stats">
+        <div class="r-stat"><div class="r-stat-val" style="color:#3ecf8e">${correct}</div><div class="r-stat-lbl">Correctas</div></div>
+        <div class="r-stat"><div class="r-stat-val" style="color:#f25c69">${wrong}</div><div class="r-stat-lbl">Incorrectas</div></div>
+        <div class="r-stat"><div class="r-stat-val" style="color:#7c6fff">${m}:${String(s).padStart(2,'0')}</div><div class="r-stat-lbl">Tiempo</div></div>
+      </div>
+      ${wrongItems.length>0?`
+        <div class="r-review-title" style="color:${color}">Repaso de errores (${wrongItems.length})</div>
+        ${wrongItems.map(({q,i,ua})=>`
+          <div class="r-item">
+            <div class="r-item-q"><strong>${String(i+1).padStart(2,'0')}.</strong> ${q.q}</div>
+            <div class="r-item-d">
+              <span><span style="color:#f25c69">✗ Tu respuesta:</span> ${q.opts[ua]}</span>
+              <span><span style="color:#3ecf8e">✓ Correcta:</span> ${q.opts[q.ans]}</span>
+              <span style="margin-top:.2rem">${q.exp}</span>
+            </div>
+          </div>`).join('')}
+      `:'<div style="text-align:center;color:#3ecf8e;font-size:1.1rem;margin:2rem 0">¡Sin errores! Resultado perfecto.</div>'}
+      <div class="r-actions">
+        <button class="btn-raction primary" style="background:${color}" onclick="relaunchQuiz()">Reintentar test</button>
+        <button class="btn-raction" onclick="closeQuiz()">Volver al Hub</button>
+        <button class="btn-raction" onclick="exportObsidian(${wrong},${correct},${pct},'${grade}',${elapsed},'${resourceId}')">Exportar Obsidian</button>
+      </div>
+    </div>`;
+
+  requestAnimationFrame(()=>{
+    setTimeout(()=>{ document.getElementById('ringAnim').style.strokeDashoffset=offset; },100);
+  });
+}
+
+function relaunchQuiz(){
+  const id=quizState.resourceId;
+  closeQuiz();
+  setTimeout(()=>launchQuiz(id),200);
+}
+
+function closeQuiz(){
+  clearInterval(quizState&&quizState.timerInterval);
+  document.getElementById('quizOverlay').classList.remove('open');
+  document.getElementById('timerChip').style.display='none';
+  document.body.style.overflow='';
+  quizState=null;
+}
+
+function exportObsidian(wrongCount,correctCount,pct,grade,elapsed,resourceId){
+  const m=Math.floor(elapsed/60),s=elapsed%60;
+  const d=new Date().toISOString().split('T')[0];
+  const bank=QUESTION_BANKS[resourceId];
+  if(!bank) return;
+  const wrongItems=bank.qs.map((q,i)=>({q,i,ua:quizState?quizState.answered[i]:null})).filter(({q,i,ua})=>ua!==null&&ua!==q.ans);
+  let md=`---\ntags:[examen,dpm]\nfecha:${d}\ntema:${bank.title}\n---\n\n# ${bank.title} · ${d}\n\n| | |\n|--|--|\n|Nota|**${pct}%** (${grade})|\n|Correctas|${correctCount}/${bank.qs.length}|\n|Incorrectas|${wrongCount}/${bank.qs.length}|\n|Tiempo|${m}:${String(s).padStart(2,'0')}|\n\n## Errores (${wrongItems.length})\n\n`;
+  wrongItems.forEach(({q,i,ua})=>{md+=`### P${i+1}: ${q.q}\n- ✗ ${ua!==null?q.opts[ua]:'Sin respuesta'}\n- ✓ ${q.opts[q.ans]}\n- ${q.exp}\n\n`;});
+  const blob=new Blob([md],{type:'text/markdown'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`${resourceId}_${d}_${pct}pct.md`;
+  a.click();
+}
+
+// ═══════════ MODAL LOGIC ═══════════
+function openModal(temaId,type='test'){
+  pendingTema=temaId;
+  document.getElementById('fType').value=type;
+  document.getElementById('fTitle').value='';
+  document.getElementById('fNotes').value='';
+  document.getElementById('fCorrect').value='';
+  document.getElementById('fTotal').value=type==='test'?'30':'';
+  document.getElementById('modalTitle').textContent=`Añadir recurso · Tema ${temaId}`;
+  toggleScore();
+  document.getElementById('modalAdd').classList.add('open');
+  setTimeout(()=>document.getElementById('fTitle').focus(),100);
+}
+function closeModal(){document.getElementById('modalAdd').classList.remove('open');}
+function toggleScore(){
+  document.getElementById('scoreFields').style.display=document.getElementById('fType').value==='test'?'block':'none';
+}
+function saveResource(){
+  const type=document.getElementById('fType').value;
+  const title=document.getElementById('fTitle').value.trim();
+  if(!title){document.getElementById('fTitle').focus();return;}
+  const resource={
+    id:'r_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),
+    tema:pendingTema, type, title,
+    notes:document.getElementById('fNotes').value.trim(),
+    correct:document.getElementById('fCorrect').value!==''?+document.getElementById('fCorrect').value:null,
+    total:document.getElementById('fTotal').value!==''?+document.getElementById('fTotal').value:null,
+    url:'',
+    created:new Date().toISOString()
+  };
+  DB.resources.push(resource);
+  saveDB(DB);
+  closeModal();
+  refreshAll();
+  showToast(`✓ "${title}" guardado`);
+}
+
+// ═══════════ DELETE ═══════════
+function deleteResource(id){
+  DB.resources=DB.resources.filter(r=>r.id!==id);
+  saveDB(DB);
+  refreshAll();
+  showToast('Recurso eliminado');
+}
+
+// ═══════════ EXPORT/IMPORT ═══════════
+function exportDB(){
+  const blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`DPM_Hub_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  showToast('⬇ Base de datos exportada');
+}
+function importDB(e){
+  const file=e.target.files[0];
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    try{
+      const imp=JSON.parse(ev.target.result);
+      if(!imp.resources) throw new Error();
+      const ids=new Set(DB.resources.map(r=>r.id));
+      const newRes=imp.resources.filter(r=>!ids.has(r.id));
+      DB.resources.push(...newRes);
+      saveDB(DB);
+      refreshAll();
+      showToast(`⬆ ${newRes.length} recursos importados`);
+    }catch{showToast('✕ Error al importar');}
+  };
+  reader.readAsText(file);
+  e.target.value='';
+}
+
+// ═══════════ CLEAR ═══════════
+function confirmClear(){document.getElementById('modalConfirm').classList.add('open');}
+function closeConfirm(){document.getElementById('modalConfirm').classList.remove('open');}
+function clearDB(){localStorage.removeItem(STORAGE_KEY);DB=initDB();closeConfirm();refreshAll();showToast('Base de datos reiniciada');}
+
+// ═══════════ TOAST ═══════════
+let toastTimer;
+function showToast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove('show'),2800);
+}
+
+// ═══════════ REFRESH ═══════════
+function refreshAll(){
+  computeStats();
+  buildSidebar();
+  if(currentTema==='overview') renderOverview();
+  else renderTema(currentTema);
+  document.querySelectorAll('.sidebar-item').forEach(el=>{
+    const t=el.dataset.tema;
+    if((t==='overview'&&currentTema==='overview')||+t===currentTema) el.classList.add('active');
+  });
+}
+
+// Modal overlay clicks
+document.getElementById('modalAdd').addEventListener('click',e=>{if(e.target===document.getElementById('modalAdd'))closeModal();});
+document.getElementById('modalConfirm').addEventListener('click',e=>{if(e.target===document.getElementById('modalConfirm'))closeConfirm();});
+
+refreshAll();
+</script>
+</body>
+</html>
