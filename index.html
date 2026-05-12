@@ -207,6 +207,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:10
   <span class="topbar-brand">Grado Derecho · DPM</span>
   <span class="topbar-title">Derecho Penal de Menores</span>
   <div class="topbar-actions">
+    <button class="btn-sm" onclick="exportPDF()">📄 PDF</button>
     <button class="btn-sm" onclick="exportDB()">⬇ Exportar BD</button>
     <button class="btn-sm" onclick="document.getElementById('importFile').click()">⬆ Importar</button>
     <button class="btn-sm danger" onclick="confirmClear()">✕ Reset</button>
@@ -1323,6 +1324,102 @@ function refreshAll(){
     const t=el.dataset.tema;
     if((t==='overview'&&currentTema==='overview')||+t===currentTema) el.classList.add('active');
   });
+}
+
+// ═══════════ EXPORT PDF ═══════════
+function exportPDF(){
+  const bankOrder = [
+    'r_seed_t1','r_seed_t2','r_seed_t7','r_seed_t8','r_seed_t9','r_seed_t11','r_seed_t12'
+  ];
+  const dateStr = new Date().toLocaleDateString('es-ES',{day:'2-digit',month:'long',year:'numeric'});
+
+  let body = `
+    <div class="cover">
+      <div class="cover-sub">Grado en Derecho · Material de Estudio</div>
+      <h1>Derecho Penal<br><em>de Menores</em></h1>
+      <div class="cover-meta">Generado el ${dateStr} · ${bankOrder.reduce((n,k)=>n+(QUESTION_BANKS[k]?QUESTION_BANKS[k].qs.length:0),0)} preguntas con respuesta razonada</div>
+    </div>
+  `;
+
+  bankOrder.forEach(key=>{
+    const bank = QUESTION_BANKS[key];
+    if(!bank) return;
+    const res = DB.resources.find(r=>r.id===key);
+    const notes = res && res.notes ? res.notes : '';
+    body += `<div class="topic-block">
+      <div class="topic-header-pdf">
+        <span class="topic-label">Tema</span>
+        <h2>${bank.title}</h2>
+        ${notes?`<p class="topic-notes">${notes}</p>`:''}
+      </div>`;
+    bank.qs.forEach((q,i)=>{
+      body += `<div class="question-block">
+        <p class="q-number">${String(i+1).padStart(2,'0')}.</p>
+        <p class="q-text">${q.q}</p>
+        <ul class="opts-list">
+          ${q.opts.map((o,oi)=>`<li class="${oi===q.ans?'correct':''}">${String.fromCharCode(65+oi)}. ${o}</li>`).join('')}
+        </ul>
+        <div class="explanation"><strong>Explicación:</strong> ${q.exp}</div>
+      </div>`;
+    });
+    body += `</div>`;
+  });
+
+  const userResources = DB.resources.filter(r=>r.type!=='test'||!QUESTION_BANKS[r.id]);
+  if(userResources.length){
+    body += `<div class="topic-block"><div class="topic-header-pdf"><span class="topic-label">Recursos</span><h2>Notas y Esquemas</h2></div>`;
+    userResources.forEach(r=>{
+      const tema = TEMAS.find(t=>t.id===r.tema);
+      const typeLabel = {test:'Test',resumen:'Resumen',esquema:'Esquema'}[r.type]||r.type;
+      const date = new Date(r.created).toLocaleDateString('es-ES',{day:'2-digit',month:'short',year:'numeric'});
+      body += `<div class="question-block">
+        <p class="q-number" style="font-size:.65rem;letter-spacing:.1em;text-transform:uppercase">${typeLabel} · Tema ${r.tema} — ${tema?tema.name:''}</p>
+        <p class="q-text">${r.title}</p>
+        ${r.notes?`<p style="font-size:.82rem;color:#555;margin-top:.4rem">${r.notes}</p>`:''}
+        ${r.correct!==null&&r.total?`<p style="font-size:.78rem;margin-top:.4rem;color:#b5341c">Puntuación: ${r.correct}/${r.total} (${Math.round(r.correct/r.total*100)}%)</p>`:''}
+        <p style="font-size:.7rem;color:#999;margin-top:.3rem">${date}</p>
+      </div>`;
+    });
+    body += `</div>`;
+  }
+
+  const win = window.open('','_blank');
+  win.document.write(`<!DOCTYPE html><html lang="es"><head>
+<meta charset="UTF-8">
+<title>DPM — Guía de Estudio</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:Georgia,'Times New Roman',serif;font-size:11pt;line-height:1.55;color:#1a1814;background:#fff;}
+  .cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:4rem 5rem;border-bottom:4px solid #b5341c;page-break-after:always;}
+  .cover-sub{font-family:Arial,sans-serif;font-size:9pt;letter-spacing:.18em;text-transform:uppercase;color:#b5341c;margin-bottom:1.5rem;}
+  .cover h1{font-size:42pt;font-weight:400;line-height:1.1;color:#1a1814;}
+  .cover h1 em{font-style:italic;color:#b5341c;}
+  .cover-meta{margin-top:2rem;font-family:Arial,sans-serif;font-size:9pt;color:#888;}
+  .topic-block{page-break-before:always;}
+  .topic-header-pdf{padding:2rem 0 1.2rem;border-bottom:2px solid #b5341c;margin-bottom:1.5rem;}
+  .topic-label{font-family:Arial,sans-serif;font-size:8pt;letter-spacing:.2em;text-transform:uppercase;color:#b5341c;}
+  .topic-header-pdf h2{font-size:18pt;font-weight:400;margin-top:.3rem;color:#1a1814;}
+  .topic-notes{font-family:Arial,sans-serif;font-size:9pt;color:#666;margin-top:.5rem;font-style:italic;}
+  .question-block{margin-bottom:1.4rem;padding:1rem 1rem 1rem 1.1rem;border-left:3px solid #e8e2d8;break-inside:avoid;}
+  .question-block:nth-child(even){border-left-color:#d8d2c4;}
+  .q-number{font-family:'Courier New',monospace;font-size:8pt;color:#b5341c;margin-bottom:.3rem;font-weight:700;}
+  .q-text{font-size:10.5pt;font-weight:700;color:#1a1814;margin-bottom:.65rem;line-height:1.45;}
+  .opts-list{list-style:none;padding:0;margin-bottom:.7rem;}
+  .opts-list li{font-size:9.5pt;padding:.25rem .5rem;margin:.15rem 0;border-radius:3px;color:#333;}
+  .opts-list li.correct{background:#e8f5ee;color:#1a5c34;font-weight:700;}
+  .explanation{font-family:Arial,sans-serif;font-size:8.5pt;color:#555;background:#fafaf8;padding:.5rem .7rem;border-radius:3px;line-height:1.5;}
+  @media print{
+    body{font-size:10pt;}
+    .cover{page-break-after:always;}
+    .topic-block{page-break-before:always;}
+    .question-block{break-inside:avoid;}
+  }
+</style>
+</head><body>${body}</body></html>`);
+  win.document.close();
+  win.focus();
+  setTimeout(()=>{ win.print(); },400);
+  showToast('📄 Abriendo vista de impresión…');
 }
 
 // Modal overlay clicks
